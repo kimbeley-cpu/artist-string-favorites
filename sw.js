@@ -1,5 +1,5 @@
 // 先走网络拿最新版；没网时才用上次存下的页面，所以不会卡在旧版本
-const C="asf-shell-v1";
+const C="asf-shell-v2";
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{

@@ -127,7 +127,7 @@ dialog[open]{display:block}
   h1{font-size:18px;flex:1 1 60%;order:0;margin:0}h1 small{display:none}
   #more{display:inline-block;order:1}
   #q{order:2;flex:1 1 45%;min-width:45%;padding:7px 12px}
-  #add,#vmk{order:3}#gen{order:4}
+  #add,#vmk{order:3}#gen,#tokenSettings{order:4}
   .bar .sec{order:5}
   header:not(.open) .bar .sec{display:none}
   .btn{padding:6px 12px;font-size:14px}
@@ -140,6 +140,67 @@ dialog[open]{display:block}
 .ib{white-space:nowrap}.ar{flex-wrap:wrap}.ar .n{min-width:90px}.ch{flex-wrap:wrap}.ch .cn{min-width:120px}
 .acts{display:flex;gap:6px;flex:1 1 100%;justify-content:flex-end}
 #vv.lg{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+
+/* ---- Stage B: NovelAI workspace layout ---- */
+#gd{width:min(1360px,98vw);max-height:96dvh}
+#gd .gen{padding:18px;max-height:94dvh;height:min(94dvh,950px);overflow:hidden;display:flex;flex-direction:column;gap:12px}
+#gd .gen-titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#gd .gen-titlebar h2{margin:0}
+#gd .gen-titlebar small{font-size:12px;color:var(--mute)}
+#gd .gen-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;min-height:0;flex:1}
+#gd .gen-settings{min-width:0;min-height:0;overflow-y:auto;padding:0 8px 10px 1px;scrollbar-gutter:stable}
+#tokenDialog{width:min(500px,94vw)}
+#tokenStatus{margin-top:10px}
+#tokenSettings{white-space:nowrap}
+#img2preview{border-radius:8px;border:1px solid var(--line)}
+#imageDialog{width:min(980px,96vw)}
+#imageEntries .image-entry{border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--soft);min-width:0}
+#imageEntries .image-entry img{width:100%;max-height:180px;object-fit:contain}
+#imageEntries .image-entry label{font-size:12px;overflow-wrap:anywhere}
+#imageEntries .image-entry input{margin-right:8px}
+#gd .position-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:280px;margin-top:8px}
+#gd .position-cell{border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:5px 1px;cursor:pointer}
+#gd .position-cell[aria-pressed="true"]{background:var(--acc);color:var(--accink)}
+#gd .gen-section{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--card);overflow:clip}
+#gd .gen-section>summary{padding:11px 14px;cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;user-select:none}
+#gd .gen-section>summary::-webkit-details-marker{display:none}
+#gd .gen-section>summary::after{content:"+";font-size:19px;font-weight:400;color:var(--mute)}
+#gd .gen-section[open]>summary::after{content:"−"}
+#gd .gen-section>summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+#gd .gen-section[open]>summary{border-bottom:1px solid var(--line)}
+#gd .gen-section-body{padding:5px 14px 14px;min-width:0}
+#wardrobeActive .g2>div,#wardrobeActive .gcb,#wardrobeActive select{min-width:0}#wardrobeActive .gcb{overflow-wrap:anywhere}
+#gd .gen-section-body>.warn:first-child{margin-top:10px}
+#gd .gen-actions{position:sticky;bottom:0;z-index:2;background:var(--card);padding:12px 3px 2px;margin-top:10px;border-top:1px solid var(--line)}
+#gd .gen-actions .btn.pri{min-width:150px}
+#gd .gen-preview{background:var(--soft);border:1px solid var(--line);border-radius:14px;min-width:0;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+#gd .gen-preview-heading{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#gd .gen-preview-heading strong{font-size:16px}
+#gd .gen-preview-heading small{font-size:12px;color:var(--mute)}
+#gd #gres{margin:0;flex:1;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;overflow-wrap:anywhere}
+#gd #gres:empty::before{content:"生成的图片将在这里显示";color:var(--mute);display:block;border:1px dashed var(--line);border-radius:12px;padding:55px 10px;width:100%}
+#gd #gres img{max-width:100%;max-height:calc(94dvh - 170px);width:auto;height:auto;object-fit:contain}
+#gd #gres .gal{width:100%;align-self:stretch}
+#gd .gen-preview .row{margin-top:4px}
+@media(max-width:900px){
+  #gd{width:min(720px,97vw);max-height:94dvh}
+  #gd .gen{height:auto;max-height:92dvh;overflow-y:auto;padding:14px;display:block}
+  #gd .gen-titlebar{margin-bottom:12px}
+  #gd .gen-layout{display:flex;flex-direction:column;gap:14px;min-height:auto}
+  #gd .gen-settings,#gd .gen-preview{overflow:visible;min-height:0}
+  #gd .gen-actions{position:static}
+  #gd .gen-preview{min-height:280px}
+  #gd #gres img{max-height:58dvh}
+}
+@media(max-width:520px){
+  #gd .gen{padding:10px}
+  #gd .gen-section-body{padding:4px 10px 12px}
+  #gd .gen-section>summary{padding:10px 12px}
+  #gd .g2,#gd .g3{grid-template-columns:minmax(0,1fr)}
+  #gd .gen-actions .row{justify-content:stretch}
+  #gd .gen-actions .btn{flex:1}
+  #gd .gen-preview{padding:10px}
+}
 </style>
 </head>
 <body>
@@ -155,6 +216,8 @@ dialog[open]{display:block}
     <button class="btn sec" id="vgn" data-for="vibes">新建 Vibe 组</button>
     <button class="btn sec" id="bat" data-for="gallery">批量添加</button>
     <button class="btn" id="gen">生图</button>
+    <button class="btn" type="button" id="imgManager">图片管理 / 回收站</button>
+    <button class="btn" type="button" id="tokenSettings" aria-haspopup="dialog" aria-controls="tokenDialog">令牌设置</button>
     <button class="btn sec" id="cmb" data-for="gallery">组合器</button>
     <select class="btn sec" id="srt" data-for="gallery" aria-label="排序"><option value="new">最新添加</option><option value="rate">评分高到低</option><option value="name">名称 A-Z</option><option value="imgs">例图多到少</option></select>
     <a class="btn sec" href="https://spell.novelai.dev/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">解析图片</a>
@@ -189,32 +252,50 @@ dialog[open]{display:block}
   <div class="row"><button class="btn" id="cx">取消</button><button class="btn pri" id="sv">保存</button></div>
 </div></dialog>
 
+<dialog id="tokenDialog" aria-labelledby="tokenTitle"><div class="in">
+  <h2 id="tokenTitle">NovelAI 令牌设置</h2>
+  <label for="gk">NovelAI API 令牌（pst- 开头）</label>
+  <input class="f" id="gk" type="password" placeholder="只保存在当前浏览器" autocomplete="off" spellcheck="false">
+  <div class="warn">令牌只保存在本机浏览器，只有使用 NovelAI 生图或 Vibe 编码时才发往 NovelAI 官方接口；不进入 Supabase、导出或日志。</div>
+  <div class="note" id="tokenStatus" role="status">本机令牌状态读取中…</div>
+  <div class="row"><button class="btn danger" type="button" id="tokenClear">清除本机令牌</button><button class="btn" type="button" id="tokenClose">关闭</button><button class="btn pri" type="button" id="tokenSave">保存到本机</button></div>
+</div></dialog>
 <dialog id="gd"><div class="in gen">
-  <h2>NovelAI 生图</h2>
-  <label for="gk">API 令牌（pst- 开头）</label>
-  <input class="f" id="gk" type="password" placeholder="只保存在你这台电脑的浏览器里" autocomplete="off">
-  <div class="warn">令牌不会上传到任何地方，只会发给 NovelAI 官方接口。不要在别人的电脑上保存。</div>
-  <label for="gs">画师串</label><textarea class="f" id="gs" style="min-height:70px"></textarea>
-  <label>角色栏（每个角色单独一栏，和 NovelAI 官网一样）</label>
+  <div class="gen-titlebar"><h2>NovelAI 生图</h2><small>预览版 · 生图工作台</small></div>
+  <div class="gen-layout">
+    <section class="gen-settings" aria-label="NovelAI 生图参数">
+      <details class="gen-section" open><summary>画师串</summary><div class="gen-section-body">  <label for="gs">画师串</label><textarea class="f" id="gs" style="min-height:70px"></textarea>
+      </div></details>
+      <details class="gen-section" open><summary>角色栏</summary><div class="gen-section-body">  <label>角色栏（每个角色单独一栏，和 NovelAI 官网一样）</label>
   <div class="warn">从人物库加入（点一下加入，再点移除）：</div><div class="tgs" id="gch"></div>
-  <div class="vl" id="gcl"></div>
+  <label style="font-weight:400"><input id="gmanual" type="checkbox"> 手动站位（5×5 网格；默认 AI 自动）</label><div class="vl" id="gcl"></div>
   <div class="ch" style="margin-top:6px"><button class="ib" id="gca" type="button">＋ 添加空白角色</button></div>
   <label style="font-weight:400"><input type="checkbox" id="gcsep" checked> 角色单独发送，不和主提示词混在一起（推荐；取消后会像以前一样拼进主提示词）</label>
-  <label for="gtp">提示词模板（在「提示词」页建库）</label><select class="f" id="gtp"></select>
+      </div></details>
+      <details class="gen-section" open><summary>提示词</summary><div class="gen-section-body">  <label for="gtp">提示词模板（在「提示词」页建库）</label><select class="f" id="gtp"></select>
   <label for="ge">主提示词（场景、构图、人数、动作等）</label><textarea class="f" id="ge" style="min-height:70px" placeholder="1girl, solo, ..."></textarea>
   <div class="warn" id="gpv"></div>
   <label style="font-weight:400"><input type="checkbox" id="gprev" checked> 把生成的图存为所用提示词模板 / 人物的预览图</label>
-  <label>Vibe（可选）</label>
-  <div class="warn">从 Vibe 库选择（点一下加入下方列表）：</div><div class="tgs" id="gvl"></div>
-  <div class="drop" id="gvd" tabindex="0">点击添加 .naiv4vibe 文件，勾选的会用于本次生图</div>
-  <input type="file" id="gvf" accept=".naiv4vibe,.naiv4vibebundle,.json" multiple hidden>
-  <div class="ch" style="margin-top:6px"><button class="ib" id="gvm" type="button">＋ 用自己的图片制作 Vibe</button></div>
-  <div class="vl" id="gv"></div>
-  <label style="font-weight:400"><input type="checkbox" id="gkeep" checked> 把勾选使用的 Vibe 一起存进这张卡片</label>
+            </div></details>
+      <details class="gen-section" id="wardrobeActive"><summary>服装外观</summary><div class="gen-section-body">
+  <div class="warn">服装存档仅保存在本机浏览器；参考图只供查看。点「穿上」才会追加英文标签，不覆盖原提示词。</div>
+  <div class="g2"><div><label for="wardrobeMode">编辑模式</label><select class="f" id="wardrobeMode"><option value="random">随机抽取</option><option value="detail">详细定制</option></select></div><div><label for="wardrobeStyle">风格</label><select class="f" id="wardrobeStyle"></select></div></div>
+  <div class="row" id="wardrobeRandomActions"><button class="btn" type="button" id="wardrobeRandom">抽取未锁定格子</button></div>
+  <div class="g2"><div><label for="wardrobeCut">款式</label><select class="f" id="wardrobeCut"></select><label style="font-weight:400"><input type="checkbox" id="wardrobeLockCut"> 锁定款式</label></div><div><label for="wardrobeColor">颜色</label><select class="f" id="wardrobeColor"></select><label style="font-weight:400"><input type="checkbox" id="wardrobeLockColor"> 锁定颜色</label></div><div><label for="wardrobeDecoration">装饰</label><select class="f" id="wardrobeDecoration"></select><label style="font-weight:400"><input type="checkbox" id="wardrobeLockDecoration"> 锁定装饰</label></div><div><label for="wardrobeAccessory">配饰</label><select class="f" id="wardrobeAccessory"></select><label style="font-weight:400"><input type="checkbox" id="wardrobeLockAccessory"> 锁定配饰</label></div></div>
+  <label for="wardrobeExtra">自定义补充英文标签（逗号分隔）</label><input class="f" id="wardrobeExtra" placeholder="例如 ribbon, white gloves">
+  <label>将要追加的标签</label><div class="g2" aria-live="polite"><div class="str" id="wardrobePreview">（尚未选择服装）</div><div class="str" id="wardrobeChinese">（中文说明）</div></div>
+  <label for="wardrobeTarget">穿上目标（存档列表也使用此目标）</label><select class="f" id="wardrobeTarget"><option value="main">主提示词</option></select><div class="row"><button class="btn pri" type="button" id="wardrobeWear">穿上</button></div>
+  <div class="g2"><div><label for="wardrobeName">存档名称</label><input class="f" id="wardrobeName" maxlength="100" placeholder="给这套服装起名"></div><div><label for="wardrobeOwner">归属人物</label><select class="f" id="wardrobeOwner"><option value="">不归属人物</option></select></div></div>
+  <label for="wardrobeReference">参考图（PNG/JPG/WebP，≤2MB，只供查看）</label><input class="f" id="wardrobeReference" type="file" accept="image/png,image/jpeg,image/webp"><div class="warn" id="wardrobeReferenceStatus" role="status">未选择参考图</div><img id="wardrobeReferencePreview" hidden alt="服装参考图（只供查看）" style="max-width:100%;max-height:180px;object-fit:contain;margin-top:8px"><div class="row"><button class="btn" type="button" id="wardrobeReferenceClear">清除参考图</button><button class="btn" type="button" id="wardrobeSave" disabled>存档为新套装</button></div>
+  <div class="warn" id="wardrobeStatus" role="status">正在读取本机服装存档…</div><label>服装存档（按人物分组）</label><div class="vl" id="wardrobeArchives"></div><label>已移除（可恢复）</label><div class="vl" id="wardrobeRemoved"></div>
+      </div></details>
+<details class="gen-section" open><summary>负面提示词</summary><div class="gen-section-body">
   <label for="gn">负面提示词</label>
   <div class="warn">从负面词库选择（点一下换成这条，再点别的会追加）：</div><div class="tgs" id="gnl"></div>
   <textarea class="f" id="gn" style="min-height:50px;margin-top:6px">lowres, bad anatomy, bad hands, text, error, worst quality, jpeg artifacts, signature, watermark</textarea>
   <div class="ch" style="margin-top:6px"><button class="ib" id="gns" type="button">把当前负面词存入库</button><button class="ib" id="gnc" type="button">清空</button></div>
+      </div></details>
+<details class="gen-section" open><summary>模型与基础参数</summary><div class="gen-section-body">
   <div class="g2">
     <div><label for="gm">模型</label><select class="f" id="gm">
       <option value="nai-diffusion-5-full">V5 Full</option>
@@ -236,6 +317,54 @@ dialog[open]{display:block}
     <div><label for="gd2">种子（留空随机）</label><input class="f" id="gd2" placeholder="随机"></div>
   </div>
   <div class="warn">每次生成会消耗你的 Anlas。尺寸和步数越大，消耗越多。</div>
+      </div></details>
+      <!-- 已有 Vibe 高级设置；阶段 D 多角色控制和阶段 F 图生图放在下方 PNG 参数读取之前。 -->
+<details class="gen-section"><summary>Vibe Transfer（可选）</summary><div class="gen-section-body">
+  <label>Vibe（可选）</label>
+  <div class="warn">从 Vibe 库选择（点一下加入下方列表）：</div><div class="tgs" id="gvl"></div>
+  <div class="drop" id="gvd" tabindex="0">点击添加 .naiv4vibe 文件，勾选的会用于本次生图</div>
+  <input type="file" id="gvf" accept=".naiv4vibe,.naiv4vibebundle,.json" multiple hidden>
+  <div class="ch" style="margin-top:6px"><button class="ib" id="gvm" type="button">＋ 用自己的图片制作 Vibe</button></div>
+  <div class="vl" id="gv"></div>
+  <label style="font-weight:400"><input type="checkbox" id="gkeep" checked> 把勾选使用的 Vibe 一起存进这张卡片</label>
+      </div></details>
+      <!-- 未来图生图功能预留在 PNG 读取区之前；角色站位已在角色栏实现。 -->
+      <details class="gen-section" open><summary>读取 NovelAI PNG 参数</summary><div class="gen-section-body">
+        <div class="drop" id="pngdrop" tabindex="0" role="button" aria-label="拖入或选择 NovelAI 原始 PNG">拖入 NovelAI 原始 PNG，或点击选择图片（仅本地解析）</div>
+        <input id="pngfile" type="file" accept=".png,image/png" hidden>
+        <div id="pnginfo" class="warn" role="status"></div>
+        <div id="pngresults" hidden>
+          <div class="warn" style="margin-top:10px;font-weight:700">套用正面提示词时如何处理原画师串？</div>
+          <label style="font-weight:400"><input type="radio" name="pngArtistChoice" id="pngkeep" value="keep" checked> 保留当前画师串（默认）</label>
+          <label style="font-weight:400"><input type="radio" name="pngArtistChoice" id="pngclear" value="clear"> 清空画师串</label>
+          <div class="warn">提示词模板保持原样；不会自动清空。</div>
+          <div id="pngfields" class="str" style="margin-top:10px;max-height:250px;overflow:auto"></div>
+          <div id="pngchanges" class="warn" style="white-space:pre-wrap;margin-top:8px"></div>
+          <div class="row"><button class="btn" type="button" id="pngview">只查看 / 关闭</button><button class="btn pri" type="button" id="pngapply">套用已识别参数</button></div>
+        </div>
+      </div></details>
+<details class="gen-section" open><summary>图生图（Image to Image）</summary><div class="gen-section-body">
+  <div class="warn">支持拖入、选择、粘贴或使用收藏图片。底图仅在生成时发往 NovelAI 官方生图接口，不上传其他服务。</div>
+  <div class="drop" id="img2drop" tabindex="0" role="button">拖入图片 / 点击选择 / Ctrl+V 粘贴</div>
+  <input id="img2file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+  <label for="img2saved">从已保存图片选择底图</label><select class="f" id="img2saved"><option value="">选择已保存图片…</option></select>
+  <img id="img2preview" alt="图生图底图预览" style="max-width:100%;max-height:180px;object-fit:contain;display:none;margin:8px auto">
+  <div class="warn" id="img2status" role="status">未选择底图：继续普通文生图。</div>
+  <div class="g2">
+    <div><label for="img2strength">重绘强度（0～1）</label><input class="f" id="img2strength" type="number" min="0" max="1" step="0.05" value="0.5"></div>
+    <div><label for="img2noise">噪声（0～1）</label><input class="f" id="img2noise" type="number" min="0" max="1" step="0.05" value="0.1"></div>
+  </div>
+  <div class="warn" id="img2size">尺寸提示：选择底图后显示如何处理尺寸。</div>
+  <div class="row" id="img2ratioActions" hidden>
+    <button class="btn pri" id="img2nearest" type="button">切换到与底图比例最接近的尺寸</button>
+    <label style="font-weight:400"><input type="checkbox" id="img2pad"> 留白适配（备选）</label>
+  </div>
+  <div class="warn">留白适配需要主动选择；白色留边可能被 NovelAI 当成画面内容画进图里。</div>
+  <div class="warn">底图人数和多角色数量不一致时，需要提高重绘强度（约 0.7 以上）才容易加人，但原图会改变更多。</div>
+  <div class="warn">Vibe 与多角色站位：官方未明确禁止和 Img2Img 合用，组合尚待真实接口验证。Precise Reference 与 Vibe 官方明确不兼容（本站尚无 Precise Reference 功能）。</div>
+  <div class="row"><button class="btn" id="img2clear" type="button">清除底图（恢复文生图）</button></div>
+</div></details>
+<details class="gen-section" open><summary>保存与下载设置</summary><div class="gen-section-body">
   <div class="g2">
     <div><label for="gt">存到</label><select class="f" id="gt"></select></div>
     <div><label for="gname">名称（可选）</label><input class="f" id="gname" placeholder="留空则自动取画师名"></div>
@@ -244,11 +373,17 @@ dialog[open]{display:block}
   <label style="font-weight:400;margin-top:10px"><input type="checkbox" id="gauto" checked> 生成后自动保存（相同画师串存进同一张卡片，没有就新建）</label>
   <div class="g2"><div><label for="gfmt">下载格式</label><select class="f" id="gfmt"><option value="png">PNG（原图，保留生成信息）</option><option value="jpg">JPG（体积小）</option></select></div>
   <div><label style="font-weight:400;margin-top:32px"><input type="checkbox" id="gdlauto"> 生成后自动下载</label></div></div>
-  <div class="row"><button class="btn" id="gx">关闭</button><button class="btn pri" id="gg">生成</button></div>
+      </div></details>
+      <div class="gen-actions"><div class="row"><span class="warn" id="img2badge" hidden></span><button class="btn" id="gx">关闭</button><button class="btn pri" id="gg">生成</button></div></div>
+    </section>
+    <section class="gen-preview" aria-label="NovelAI 生成预览">
+      <div class="gen-preview-heading"><strong>生成预览</strong><small>结果、下载与收藏</small></div>
   <div id="gres"></div>
   <div class="row" id="gdlrow" hidden><button class="btn" id="gdb">下载这张图</button></div>
   <div id="gsave" hidden>
     <div class="row"><button class="btn pri" id="gsv">存为例图</button></div>
+  </div>
+    </section>
   </div>
 </div></dialog>
 <dialog id="bd"><div class="in">
@@ -274,7 +409,7 @@ dialog[open]{display:block}
 </div></dialog>
 <dialog id="vm"><div class="in">
   <h2>制作 Vibe</h2>
-  <div class="warn">用你自己的图片生成 Vibe 编码，存进 Vibe 库。会调用 NovelAI 的编码接口，每张图、每个模型大约消耗 2 Anlas。令牌用的是「生图」里保存的那个。</div>
+  <div class="warn">用你自己的图片生成 Vibe 编码，存进 Vibe 库。会调用 NovelAI 的编码接口，每张图、每个模型大约消耗 2 Anlas。令牌使用顶栏「令牌设置」里保存的那个。</div>
   <label>参考图（可多选；选多张会自动做成一个 Vibe 组）</label>
   <div class="drop" id="vmd" tabindex="0">点击选择图片，或把图片拖进来 / 直接粘贴（Ctrl+V）</div>
   <input type="file" id="vmf" accept="image/*" multiple hidden>
@@ -303,6 +438,24 @@ dialog[open]{display:block}
   <div class="row"><button class="btn" id="vgx">取消</button><button class="btn pri" id="vgs">保存</button></div>
 </div></dialog>
 <dialog id="dt"><div class="in" id="dtb"></div></dialog>
+<dialog id="imageDialog" aria-labelledby="imageTitle"><div class="in">
+  <h2 id="imageTitle">图片管理</h2>
+  <div class="row" style="justify-content:flex-start">
+    <button class="btn" id="imageActive" type="button">图片列表</button>
+    <button class="btn" id="imageTrash" type="button">回收站</button>
+    <button class="btn" id="imageSelect" type="button">选择</button>
+    <button class="btn" id="imageAll" type="button">全选</button>
+    <button class="btn" id="imageNone" type="button">取消全选</button>
+  </div>
+  <div class="note" id="imageCount" role="status">已选 0 张</div>
+  <div id="imageEntries" class="gal"></div>
+  <div class="row">
+    <button class="btn danger" id="imageDelete" type="button">移入回收站</button>
+    <button class="btn" id="imageRestore" type="button">恢复所选</button>
+    <button class="btn danger" id="imagePurge" type="button">永久删除所选</button>
+    <button class="btn" id="imageClose" type="button">关闭</button>
+  </div>
+</div></dialog>
 <dialog id="big"><img id="bigi" alt=""><div id="bigc"></div></dialog>
 <div id="pickbar" hidden><span id="pkn">已选 0 个</span><button class="btn" id="pkc">清空</button><button class="btn" id="pkx">退出多选</button><button class="btn pri" id="pkg">去组合</button></div>
 <dialog id="cd"><div class="in">
@@ -339,6 +492,11 @@ dialog[open]{display:block}
 </div></dialog>
 <div id="toast" role="status"></div>
 
+<script src="nai-png-metadata.js"></script>
+<script src="nai-character-positions.js"></script>
+<script src="image-recycle.js"></script>
+<script src="novelai-img2img.js"></script>
+<script src="wardrobe.js"></script>
 <script>
 (function(){
 window.addEventListener("error",function(e){
@@ -352,6 +510,27 @@ window.addEventListener("unhandledrejection",function(e){
 
 var items=[],activeTag=null,editing=null,draftImgs=[],lib={prompts:[],negs:[],chars:[],marked:[],vibes:[]},view="gallery",rc=[],dragI=null,othOpen=false,gSel=[],draftVibes=[],draftMetas=[],sel=[],selMode=false,weights={},lastMeta=null;
 var $=function(id){return document.getElementById(id)};
+
+/* Stage C closeout: retain the original browser-local "token" storage key. */
+function refreshTokenStatus(){
+  $("tokenStatus").textContent=$("gk").value.trim()?"本机浏览器已设置令牌":"本机浏览器尚未设置令牌";
+}
+function reloadSavedToken(){
+  return kvGet("token").then(function(t){$("gk").value=typeof t==="string"?t:"";refreshTokenStatus()});
+}
+$("tokenSettings").onclick=function(){
+  reloadSavedToken().then(function(){showDlg("tokenDialog")}).catch(function(){toast("读取本机令牌失败")});
+};
+$("tokenSave").onclick=function(){
+  var token=$("gk").value.trim();
+  if(!token){toast("请填写 NovelAI 令牌，或点击清除");return}
+  kvSet("token",token);refreshTokenStatus();closeDlg("tokenDialog");toast("令牌已保存到本机浏览器");
+};
+$("tokenClear").onclick=function(){
+  $("gk").value="";kvSet("token",null);refreshTokenStatus();toast("已清除本机令牌");
+};
+$("tokenClose").onclick=function(){closeDlg("tokenDialog");reloadSavedToken()};
+$("tokenDialog").addEventListener("cancel",function(){reloadSavedToken()});
 
 /* ---- 网页版存储：只使用本机浏览器，不依赖 本地服务器 / /kv ---- */
 var db=null, memStore={};
@@ -476,6 +655,7 @@ function openDetail(id){
   var del=mk("删除","danger",function(){
     if(del.dataset.ok){items=items.filter(function(x){return x.id!==id});save();closeDlg("dt");render();toast("已删除")}
     else{del.dataset.ok=1;del.textContent="再点一次确认删除";setTimeout(function(){del.dataset.ok="";del.textContent="删除"},3000)}});
+  mk("管理图片 / 回收站","",function(){closeDlg("dt");openImageManager(id)});
   mk("编辑","",function(){closeDlg("dt");openEdit(id)});
   mk("用它生图","",function(){closeDlg("dt");$("gres").textContent="";$("gsave").hidden=true;openGen(it)});
   var rg=mk("出 3 张参考图","",function(){
@@ -485,6 +665,62 @@ function openDetail(id){
   mk("复制画师串","pri",function(){copy(it.str)});
   mk("关闭","",function(){closeDlg("dt")});
   box.appendChild(r);if(!$("dt").open)showDlg("dt")}
+
+/* Stage E: picture selection and soft-delete UI; never delete artist records here. */
+var imageMode="active",imageSelecting=false,imageSelected=new Set(),imageCardFilter="";
+function imageRows(){
+  var rows=[];
+  items.forEach(function(it){
+    if(imageCardFilter&&imageCardFilter!==it.id)return;
+    if(imageMode==="trash")((it.trashImgs)||[]).forEach(function(e,i){if(e&&e.id)rows.push({key:it.id+":trash:"+e.id,it:it,id:e.id,index:i,src:e.src,deletedAt:e.deletedAt})});
+    else (it.imgs||[]).forEach(function(src,i){rows.push({key:it.id+":active:"+i,it:it,index:i,src:src})})
+  });
+  return rows
+}
+function openImageManager(id){imageCardFilter=id||"";imageMode="active";imageSelecting=false;imageSelected.clear();drawImageManager();showDlg("imageDialog")}
+function drawImageManager(){
+  var rows=imageRows(),box=$("imageEntries");box.innerHTML="";
+  rows.forEach(function(entry){
+    var d=document.createElement("div");d.className="image-entry";
+    var img=document.createElement("img");img.src=entry.src;img.alt="图片";img.loading="lazy";d.appendChild(img);
+    var label=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=imageSelected.has(entry.key);c.hidden=!imageSelecting;
+    c.onchange=function(){if(c.checked)imageSelected.add(entry.key);else imageSelected.delete(entry.key);drawImageManager()};
+    label.appendChild(c);label.appendChild(document.createTextNode(entry.it.name+" · "+(imageMode==="trash"?"回收站":"图片")+" "+(entry.index+1)));d.appendChild(label);
+    if(imageSelecting)d.onclick=function(e){if(e.target===c||e.target===label)return;c.checked=!c.checked;c.onchange()};
+    box.appendChild(d)
+  });
+  $("imageCount").textContent="共 "+rows.length+" 张 · 已选 "+rows.filter(function(x){return imageSelected.has(x.key)}).length+" 张";
+  $("imageSelect").textContent=imageSelecting?"退出选择":"选择";
+  $("imageDelete").hidden=imageMode!=="active";$("imageRestore").hidden=imageMode!=="trash";$("imagePurge").hidden=imageMode!=="trash";
+  $("imageAll").disabled=!imageSelecting;$("imageNone").disabled=!imageSelecting
+}
+function imageSwitch(next){imageMode=next;imageSelected.clear();drawImageManager()}
+$("imgManager").onclick=function(){openImageManager("")};
+$("imageActive").onclick=function(){imageSwitch("active")};
+$("imageTrash").onclick=function(){imageSwitch("trash")};
+$("imageSelect").onclick=function(){imageSelecting=!imageSelecting;imageSelected.clear();drawImageManager()};
+$("imageAll").onclick=function(){imageRows().forEach(function(x){imageSelected.add(x.key)});drawImageManager()};
+$("imageNone").onclick=function(){imageSelected.clear();drawImageManager()};
+$("imageClose").onclick=function(){closeDlg("imageDialog")};
+function imageAction(kind){
+  var chosen=imageRows().filter(function(x){return imageSelected.has(x.key)});
+  if(!chosen.length){toast("请先选择图片");return}
+  var verb=kind==="move"?"移入回收站":kind==="restore"?"恢复":"永久删除";
+  if(!confirm("确认"+verb+" "+chosen.length+" 张图片？"+(kind==="purge"?"永久删除后无法恢复。":"")))return;
+  var grouped={};
+  chosen.forEach(function(x){(grouped[x.it.id]||(grouped[x.it.id]={it:x.it,entries:[]})).entries.push(x)});
+  var moved=0;
+  Object.keys(grouped).forEach(function(k){
+    var group=grouped[k],entries=group.entries;
+    if(kind==="move")moved+=ASFImageRecycle.move(group.it,entries.map(function(x){return x.index}));
+    else if(kind==="restore")moved+=ASFImageRecycle.restore(group.it,entries.map(function(x){return x.id}));
+    else moved+=ASFImageRecycle.purge(group.it,entries.map(function(x){return x.id}))
+  });
+  imageSelected.clear();save();render();drawImageManager();toast("已"+verb+" "+moved+" 张")
+}
+$("imageDelete").onclick=function(){imageAction("move")};
+$("imageRestore").onclick=function(){imageAction("restore")};
+$("imagePurge").onclick=function(){imageAction("purge")};
 
 /* ---- 编辑 ---- */
 function openEdit(id){
@@ -528,14 +764,16 @@ $("sv").onclick=function(){
   var str=$("fs").value.trim(),name=$("fn").value.trim();
   if(!str){toast("请先填写画师串");$("fs").focus();return}
   var old=editing?byId(editing):null;
-  var rec={id:editing||uid(),name:name||"未命名",str:str,neg:$("fng").value.trim(),tags:parseTags($("ft").value),note:$("fm").value.trim(),rating:+$("fr").value,link:$("fl").value.trim(),imgs:draftImgs.slice(),vibes:draftVibes.slice(),metas:draftMetas.slice(),t:old?(old.t||Date.now()):Date.now()};
+  var rec={id:editing||uid(),name:name||"未命名",str:str,neg:$("fng").value.trim(),tags:parseTags($("ft").value),note:$("fm").value.trim(),rating:+$("fr").value,link:$("fl").value.trim(),imgs:draftImgs.slice(),vibes:draftVibes.slice(),metas:draftMetas.slice(),trashImgs:old&&Array.isArray(old.trashImgs)?old.trashImgs.slice():[],t:old?(old.t||Date.now()):Date.now()};
+  if(old){var remaining=draftImgs.slice(),removed=[];(old.imgs||[]).forEach(function(src,i){var p=remaining.indexOf(src);if(p>=0)remaining.splice(p,1);else removed.push(i)});if(removed.length)ASFImageRecycle.move(old,removed);rec.trashImgs=Array.isArray(old.trashImgs)?old.trashImgs.slice():[]}
   if(editing){items=items.map(function(x){return x.id===editing?rec:x})}else{items.unshift(rec)}
   save();closeDlg("ed");render();toast("已保存")};
 
 /* ---- 备份 ---- */
 $("exp").onclick=function(){
-  if(!items.length&&!lib.prompts.length&&!lib.negs.length&&!lib.chars.length&&!lib.vibes.length){toast("还没有内容可以导出");return}
-  var blob=new Blob([JSON.stringify({v:2,items:items,lib:lib})],{type:"application/json"});
+  if(!items.length&&!lib.prompts.length&&!lib.negs.length&&!lib.chars.length&&!lib.vibes.length&&!(wardrobeReady&&wardrobeRecords.length)){toast("还没有内容可以导出");return}
+  var data={v:2,items:items,lib:lib};if(wardrobeReady)data.wardrobe=wardrobeRecords;
+  var blob=new Blob([JSON.stringify(data)],{type:"application/json"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="画师串备份-"+new Date().toISOString().slice(0,10)+".json";a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href)},1000);toast("已导出备份文件")};
@@ -543,18 +781,19 @@ $("imp").onclick=function(){$("impf").click()};
 $("impf").onchange=function(){
   var f=this.files[0];this.value="";if(!f)return;
   var fr=new FileReader();
-  fr.onload=function(){
-    try{var d=JSON.parse(fr.result),n=0;
+  fr.onload=async function(){
+    try{var d=JSON.parse(fr.result),n=0,w=0;if(Array.isArray(d.wardrobe)&&!wardrobeReady)await loadWardrobe();
       (d.items||[]).forEach(function(x){if(x&&x.str&&!items.some(function(y){return y.id===x.id})){items.push(x);n++}});
       var L=d.lib||{};["prompts","negs","chars","vibes"].forEach(function(k){(L[k]||[]).forEach(function(x){if(!lib[k].some(function(y){return y.id===x.id}))lib[k].push(x)})});
       (L.marked||[]).forEach(function(k){if(lib.marked.indexOf(k)<0)lib.marked.push(k)});saveLib();
-      save();render();renderGenLib();toast("导入了 "+n+" 条")}catch(e){toast("这不是有效的备份文件")}};
+      if(Array.isArray(d.wardrobe)){d.wardrobe.filter(wardrobeValidRecord).forEach(function(x){if(!wardrobeRecords.some(function(y){return y.id===x.id})){if(!wardrobeValidReference(x.reference))delete x.reference;wardrobeRecords.push(x);w++}});wardrobePersist()}
+      save();render();renderGenLib();toast("导入了 "+n+" 条"+(Array.isArray(d.wardrobe)?"，导入了 "+w+" 套服装":""))}catch(e){toast("这不是有效的备份文件")}};
   fr.readAsText(f)};
 
 $("add").onclick=function(){if(view==="gallery")openEdit(null);else openLib(view,null)};
 $("q").oninput=render;
 $("big").onclick=function(){closeDlg("big")};
-["dt","ed","gd","bd","cd","ld","vm","ve","vg"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===this)closeDlg(this.id)})});
+["dt","ed","gd","bd","cd","ld","vm","ve","vg","imageDialog"].forEach(function(id){$(id).addEventListener("click",function(e){if(e.target===this)closeDlg(this.id)})});
 
 
 
@@ -592,26 +831,79 @@ $("vfi").onchange=function(){
     fr.onload=function(){try{parseVibes(fr.result,f.name).forEach(function(v){draftVibes.push(v)});drawVibes()}catch(e){toast("读取失败："+e.message)}};
     fr.readAsText(f)});this.value=""};
 function mkey(m){return m.replace("nai-diffusion-","v").replace(/-preview$/,"").replace(/-(full|curated)/,"$1")}
-var tmpVibes=[],gvKey="",lastTmpUsed=[];
+var tmpVibes=[],gvKey="",lastTmpUsed=[],vibeSelection={};
+function vibeIdentity(v){
+  // Prefer saved Vibe IDs; imported .naiv4vibe files may not have one.
+  if(v.id)return "id:"+v.id;
+  var e=(v.encs&&v.encs[0])||{},encoded=e.enc||"",hash=2166136261;
+  for(var i=0;i<encoded.length;i++){hash^=encoded.charCodeAt(i);hash=Math.imul(hash,16777619)}
+  return "encoding:"+(hash>>>0).toString(16)+":"+encoded.length+":"+(e.m||"");
+}
+function vibeSelectionKey(v,src,it){
+  return (src==="e"?"card:"+(it&&it.id||""):"temporary")+":"+vibeIdentity(v)
+}
+function resetNewVibeSelection(v){vibeSelection[vibeSelectionKey(v,"t",null)]=false;saveGenCfg()}
+
 function renderGv(force){
   var it=targetEntry(),key=(it?it.id:"")+"|"+tmpVibes.length;
   if(!force&&key===gvKey)return;gvKey=key;
   var box=$("gv");box.innerHTML="";
+  function updateGroupCheckboxes(){
+    Array.prototype.forEach.call(box.children,function(group){
+      if(!group.dataset.groupHeader)return;
+      var selected=[],grp=group.dataset.groupHeader;
+      Array.prototype.forEach.call(box.children,function(r){
+        if(r.dataset.grp===grp){
+          var cb=r.querySelector("input[type=checkbox]");if(cb)selected.push(cb.checked)
+        }
+      });
+      var headerBox=group.querySelector("input[type=checkbox]");
+      if(!headerBox)return;
+      headerBox.checked=selected.length>0&&selected.every(Boolean);
+      headerBox.indeterminate=selected.some(Boolean)&&!selected.every(Boolean)
+    })
+  }
   function row(v,src,i){
     var d=document.createElement("div");d.className="vi";
-    var c=document.createElement("input");c.type="checkbox";c.checked=true;d.dataset.grp=v.grp?src+":"+v.grp:"";c.dataset.src=src;c.dataset.i=i;d.appendChild(c);
+    var selectionKey=vibeSelectionKey(v,src,it);
+    var c=document.createElement("input");c.type="checkbox";
+    c.checked=vibeSelection[selectionKey]===true;
+    d.dataset.grp=v.grp?src+":"+v.grp:"";c.dataset.src=src;c.dataset.i=i;
+    c.onchange=function(){vibeSelection[selectionKey]=c.checked;saveGenCfg();updateGroupCheckboxes()};
+    d.appendChild(c);
     if(v.thumb){var im=document.createElement("img");im.src=v.thumb;im.alt="";d.appendChild(im)}
     var n=document.createElement("span");n.textContent=v.name+(src==="t"?"（本次添加）":"");d.appendChild(n);
     var st=document.createElement("input");st.type="number";st.step="0.05";st.min="0";st.max="1";st.value=v.str;st.className="f";st.title="强度";d.appendChild(st);
-    if(src==="t"){var x=document.createElement("button");x.textContent="移除";x.onclick=function(){tmpVibes.splice(i,1);renderGv(true)};d.appendChild(x)}    box.appendChild(d)}
-  function list(arr,src){var last="";arr.forEach(function(v,i){
-    if(v.grp&&v.grp!==last){
-      var n=arr.filter(function(y){return y.grp===v.grp}).length,h=document.createElement("label");h.className="vi";h.style.background="transparent";
-      var mc=document.createElement("input");mc.type="checkbox";mc.checked=true;
-      mc.onchange=function(){Array.prototype.forEach.call(box.children,function(r){if(r.dataset.grp===src+":"+v.grp){var cb=r.querySelector("input[type=checkbox]");if(cb)cb.checked=mc.checked}})};
-      var t=document.createElement("span");t.textContent="📦 "+v.grp+"（"+n+" 个，整组勾选）";h.appendChild(mc);h.appendChild(t);box.appendChild(h)}
-    last=v.grp||"";row(v,src,i)})}
-  list((it&&it.vibes)||[],"e");list(tmpVibes,"t")}
+    if(src==="t"){var x=document.createElement("button");x.textContent="移除";x.onclick=function(){tmpVibes.splice(i,1);renderGv(true)};d.appendChild(x)}
+    box.appendChild(d)
+  }
+  function list(arr,src){
+    var last="";
+    arr.forEach(function(v,i){
+      if(v.grp&&v.grp!==last){
+        var grp=src+":"+v.grp,n=arr.filter(function(y){return y.grp===v.grp}).length;
+        var h=document.createElement("label");h.className="vi";h.style.background="transparent";h.dataset.groupHeader=grp;
+        var mc=document.createElement("input");mc.type="checkbox";
+        mc.onchange=function(){
+          Array.prototype.forEach.call(box.children,function(r){
+            if(r.dataset.grp!==grp)return;
+            var cb=r.querySelector("input[type=checkbox]");
+            if(!cb)return;
+            cb.checked=mc.checked;
+            var v2=cb.dataset.src==="t"?tmpVibes[+cb.dataset.i]:((it&&it.vibes)||[])[+cb.dataset.i];
+            if(v2)vibeSelection[vibeSelectionKey(v2,cb.dataset.src,it)]=mc.checked
+          });
+          saveGenCfg();updateGroupCheckboxes()
+        };
+        var t=document.createElement("span");t.textContent="📦 "+v.grp+"（"+n+" 个，整组勾选）";
+        h.appendChild(mc);h.appendChild(t);box.appendChild(h)
+      }
+      last=v.grp||"";row(v,src,i)
+    })
+  }
+  list((it&&it.vibes)||[],"e");list(tmpVibes,"t");
+  updateGroupCheckboxes()
+}
 function collectVibes(model){
   var it=targetEntry(),out={img:[],str:[],ie:[],tmp:[],names:[]},k=mkey(model);
   Array.prototype.forEach.call($("gv").children,function(row){
@@ -628,9 +920,133 @@ $("gvd").onclick=function(){$("gvf").click()};
 $("gvf").onchange=function(){
   Array.prototype.forEach.call(this.files,function(f){
     var fr=new FileReader();
-    fr.onload=function(){try{parseVibes(fr.result,f.name).forEach(function(v){tmpVibes.push(v);if(addToLib(v))saveLib()});renderGenVibeLib();renderGv(true)}catch(e){toast("读取失败："+e.message)}};
+    fr.onload=function(){try{parseVibes(fr.result,f.name).forEach(function(v){if(addToTmp(v)){if(addToLib(v))saveLib()}});renderGenVibeLib();renderGv(true)}catch(e){toast("读取失败："+e.message)}};
     fr.readAsText(f)});this.value=""};
 function prefillNN(){var it=targetEntry();$("gname").value=it?(it.name||""):"";$("gnote").value=it?(it.note||""):""}
+
+/* ---- Stage C: imported NovelAI PNG parameters; no file uploads ---- */
+var pngLoaded=null;
+function pngReport(data){
+  var names={prompt:"正面提示词",negative:"负面提示词",model:"模型",size:"尺寸",steps:"步数",scale:"引导强度",seed:"种子",sampler:"采样器（仅显示）",noise_schedule:"噪声计划（仅显示）",characters:"多角色信息（仅显示，阶段 D 才能套用）",referenceCount:"参考图数量（仅显示）"};
+  var fields=data.fields,box=$("pngfields");box.textContent="";
+  var rows=["来源："+data.origin,"原始图片尺寸："+data.imageSize];
+  Object.keys(names).forEach(function(k){var v=fields[k],txt=v===null||v===undefined?"未找到":typeof v==="object"?JSON.stringify(v):String(v);rows.push(names[k]+"："+txt)});
+  box.textContent=rows.join("\n");
+  var changes=[];
+  if(fields.prompt!==null)changes.push("正面提示词 → 主提示词（画师串按下方选项处理，提示词模板保留）");
+  if(fields.negative!==null)changes.push("负面词");
+  if(fields.model!==null){if(Array.prototype.some.call($("gm").options,function(o){return o.value===fields.model&&o.value!=="custom"}))changes.push("模型");else changes.push("模型未列入可选项，仅展示，不会套用")};
+  if(fields.size!==null&&Array.prototype.some.call($("gz").options,function(o){return o.value===fields.size||o.text===fields.size}))changes.push("尺寸");
+  if(fields.steps!==null)changes.push("步数");
+  if(fields.scale!==null)changes.push("引导强度");
+  if(fields.seed!==null)changes.push("种子");
+  $("pngchanges").textContent="将覆盖："+(changes.length?changes.join("、"):"没有可套用字段")+"。采样器、噪声计划和角色数据只显示，不改变生成逻辑。";
+  $("pngkeep").checked=true;$("pngresults").hidden=false;$("pngapply").disabled=!Object.keys(fields).some(function(k){return ["prompt","negative","model","size","steps","scale","seed"].indexOf(k)>=0&&fields[k]!==null})
+}
+function pngApply(){
+  if(!pngLoaded||!pngLoaded.ok)return;
+  var f=pngLoaded.fields,changed=false;
+  if(f.prompt!==null){if($("pngclear").checked)$("gs").value="";$("ge").value=f.prompt;changed=true}
+  if(f.negative!==null){$("gn").value=f.negative;changed=true}
+  if(f.model!==null&&Array.prototype.some.call($("gm").options,function(o){return o.value===f.model&&o.value!=="custom"})){setModel(f.model);changed=true}
+  if(f.size!==null){var sz=$("gz");if(Array.prototype.some.call(sz.options,function(o){return o.value===f.size||o.text===f.size})){sz.value=f.size;changed=true}}
+  if(f.steps!==null&&f.steps>=1&&f.steps<=50){$("gp").value=f.steps;changed=true}
+  if(f.scale!==null&&f.scale>0){$("gc").value=f.scale;changed=true}
+  if(f.seed!==null&&f.seed>=0){$("gd2").value=f.seed;changed=true}
+  if(changed){saveGenCfg();updGpv();renderGv(true);toast("已套用识别到的参数（保留提示词模板）")}
+  else toast("没有可套用的参数");
+}
+async function pngSelectFile(file){
+  pngLoaded=null;$("pngresults").hidden=true;$("pnginfo").textContent="本地解析中…";
+  if(!file)return;
+  try{
+    var data=await NaiPngMetadata.read(file);
+    if(!data.ok){$("pnginfo").textContent=data.message;return}
+    pngLoaded=data;$("pnginfo").textContent="解析成功 · "+file.name;pngReport(data)
+  }catch(e){$("pnginfo").textContent="读取失败："+e.message}
+}
+$("pngdrop").onclick=function(){$("pngfile").click()};
+$("pngdrop").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("pngfile").click()}};
+$("pngfile").onchange=function(){var f=this.files&&this.files[0];this.value="";pngSelectFile(f)};
+$("pngdrop").ondragover=function(e){e.preventDefault();this.classList.add("over")};
+$("pngdrop").ondragleave=function(){this.classList.remove("over")};
+$("pngdrop").ondrop=function(e){e.preventDefault();this.classList.remove("over");var f=e.dataTransfer&&e.dataTransfer.files[0];pngSelectFile(f)};
+$("pngview").onclick=function(){$("pngresults").hidden=true;pngLoaded=null;$("pnginfo").textContent="只查看已结束，表单参数未改变"};
+$("pngapply").onclick=pngApply;
+
+/* Stage F: image-to-image base image stays in JS memory, never persisted. */
+var img2Base=null;
+function img2Size(){
+  var actions=$("img2ratioActions");
+  if(!img2Base){$("img2size").textContent="尺寸提示：未选择底图";actions.hidden=true;return}
+  var target=$("gz").value.split("x").map(Number),r=NovelAIImageToImage.containRect(img2Base.width,img2Base.height,target[0],target[1]);
+  actions.hidden=!r.padded;
+  $("img2size").textContent="原图 "+img2Base.width+"×"+img2Base.height+" → 生成 "+target.join("×")+
+    (r.padded?($("img2pad").checked
+      ?"；已主动选择留白适配：本机等比缩放到 "+r.width+"×"+r.height+"，四周留白。注意：白色留边可能被 NovelAI 画进图里。"
+      :"；宽高比不一致。请一键切换到最接近的现有尺寸，或主动选择留白适配。")
+      :(r.changed?"；宽高比一致，本机等比缩放到 "+r.width+"×"+r.height+"，不留白、不裁切。":"；尺寸一致，不缩放、不裁切。"));
+}
+function img2Set(src,name){
+  if(typeof src!=="string"||!/^data:image\/(?:png|jpeg|webp);base64,/i.test(src))throw new Error("不支持的底图格式");
+  var image=new Image();
+  image.onload=function(){
+    if(!image.naturalWidth||!image.naturalHeight||image.naturalWidth*image.naturalHeight>18000000){$("img2status").textContent="底图像素过大或无效";return}
+    img2Base={src:src,width:image.naturalWidth,height:image.naturalHeight,name:name||"图片"};$("img2pad").checked=false;
+    $("img2preview").src=src;$("img2preview").style.display="block";
+    $("img2status").textContent="已选择底图："+img2Base.name;$("img2badge").textContent="将以图生图生成 · 底图："+img2Base.name;$("img2badge").hidden=false;img2Size()
+  };
+  image.onerror=function(){$("img2status").textContent="图片无法解码，请选择有效的 PNG/JPG/WebP"};
+  image.src=src
+}
+function img2FromFile(file){
+  if(!file)return;
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>20*1024*1024){$("img2status").textContent="仅支持 20 MB 以内 PNG/JPG/WebP 图片";return}
+  var reader=new FileReader();reader.onload=function(){try{img2Set(reader.result,file.name)}catch(e){$("img2status").textContent=e.message}};
+  reader.onerror=function(){$("img2status").textContent="本地读取失败"};reader.readAsDataURL(file)
+}
+function img2SavedOptions(){
+  var sel=$("img2saved");sel.innerHTML="";var placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="选择已保存图片…";sel.appendChild(placeholder);
+  items.forEach(function(it){(it.imgs||[]).forEach(function(src,i){var opt=document.createElement("option");opt.value=it.id+":"+i;opt.textContent=(it.name||"未命名")+" · 图片 "+(i+1);sel.appendChild(opt)})})
+}
+$("img2drop").onclick=function(){$("img2file").click()};
+$("img2drop").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("img2file").click()}};
+$("img2drop").ondragover=function(e){e.preventDefault();this.classList.add("over")};
+$("img2drop").ondragleave=function(){this.classList.remove("over")};
+$("img2drop").ondrop=function(e){e.preventDefault();this.classList.remove("over");img2FromFile(e.dataTransfer&&e.dataTransfer.files[0])};
+$("img2file").onchange=function(){img2FromFile(this.files&&this.files[0]);this.value=""};
+$("gd").addEventListener("paste",function(e){var items0=e.clipboardData&&e.clipboardData.items||[];
+  for(var i=0;i<items0.length;i++)if(items0[i].kind==="file"&&/^image\//.test(items0[i].type)){e.preventDefault();img2FromFile(items0[i].getAsFile());break}});
+$("img2saved").onchange=function(){var value=this.value;if(!value)return;var sep=value.lastIndexOf(":"),it=byId(value.slice(0,sep)),i=+value.slice(sep+1);
+  if(it&&it.imgs&&it.imgs[i])try{img2Set(it.imgs[i],it.name+" · 图片 "+(i+1))}catch(e){$("img2status").textContent=e.message}};
+$("img2clear").onclick=function(){img2Base=null;$("img2pad").checked=false;$("img2preview").removeAttribute("src");$("img2preview").style.display="none";$("img2saved").value="";
+  $("img2status").textContent="未选择底图：继续普通文生图。";$("img2badge").textContent="";$("img2badge").hidden=true;img2Size()};
+$("img2pad").addEventListener("change",img2Size);
+$("img2nearest").onclick=function(){
+  if(!img2Base)return;
+  $("gz").value=NovelAIImageToImage.closestSize(img2Base.width,img2Base.height,Array.prototype.map.call($("gz").options,function(o){return o.value||o.text}));
+  $("img2pad").checked=false;$("gz").dispatchEvent(new Event("change",{bubbles:true}))
+};
+$("gz").addEventListener("change",img2Size);
+function img2Prepare(){
+  if(!img2Base)return null;
+  var t=$("gz").value.split("x").map(Number),r=NovelAIImageToImage.containRect(img2Base.width,img2Base.height,t[0],t[1]);
+  if(r.padded&&!$("img2pad").checked)throw new Error("底图与生成尺寸宽高比不一致：请先切换到最接近的尺寸，或主动选择留白适配");
+  var sv=$("img2strength").value.trim(),nv=$("img2noise").value.trim();
+  if(!sv||!nv)throw new Error("重绘强度和噪声不能为空");
+  var s=+sv,n=+nv;
+  if(!Number.isFinite(s)||s<0||s>1||!Number.isFinite(n)||n<0||n>1)throw new Error("重绘强度和噪声必须在 0～1 之间");
+  var img=new Image();
+  return new Promise(function(resolve,reject){
+    img.onload=function(){try{
+      var canvas=document.createElement("canvas");canvas.width=t[0];canvas.height=t[1];
+      var ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,t[0],t[1]);
+      ctx.drawImage(img,r.x,r.y,r.width,r.height);
+      resolve({png:canvas.toDataURL("image/png").split(",")[1],strength:s,noise:n,original:img2Base.width+"x"+img2Base.height})
+    }catch(e){reject(e)}};
+    img.onerror=function(){reject(new Error("底图已失效"))};img.src=img2Base.src
+  })
+}
 
 /* ---- 生图 ---- */
 
@@ -657,21 +1073,21 @@ async function saveGen(seed){
     items.unshift(it);$("gname").value="";$("gnote").value=""}
   if($("gkeep").checked&&lastTmpUsed.length){
     it.vibes=it.vibes||[];
-    lastTmpUsed.forEach(function(v){if(!it.vibes.some(function(x){return x.encs[0].enc===v.encs[0].enc}))it.vibes.push(v)});
+    lastTmpUsed.forEach(function(v){if(!it.vibes.some(function(x){return x.encs[0].enc===v.encs[0].enc}))it.vibes.push(v);vibeSelection[vibeSelectionKey(v,"e",it)]=vibeSelection[vibeSelectionKey(v,"t",null)]===true});saveGenCfg();
     tmpVibes=tmpVibes.filter(function(v){return lastTmpUsed.indexOf(v)<0});lastTmpUsed=[]}
   lastBlob=null;save();render();fillGt($("gt").value);renderGv(true);
   toast("已保存到「"+it.name+"」"+(seed!=null?"，种子 "+seed:""))}
 var GF=["ge","gn","gm","gmc","gz","gp","gc","gfmt"];
-function saveGenCfg(){var o={auto:$("gauto").checked,dl:$("gdlauto").checked,gmg:$("gmg").checked,gms:gms,sep:$("gcsep").checked,chars:gChars.map(function(c){return {lib:c.lib,text:c.text,uc:c.uc}})};GF.forEach(function(id){o[id]=$(id).value});kvSet("gen",o)}
+function saveGenCfg(){var o={vibeSelection:vibeSelection,auto:$("gauto").checked,dl:$("gdlauto").checked,gmg:$("gmg").checked,gms:gms,sep:$("gcsep").checked,manual:$("gmanual").checked,chars:gChars.map(function(c){return {lib:c.lib,text:c.text,uc:c.uc,pos:c.pos||null}})};GF.forEach(function(id){o[id]=$(id).value});kvSet("gen",o)}
 function loadGenCfg(){kvGet("gen").then(function(o){
-  if(!o)return;$("gcsep").checked=o.sep!==false;setChars(o.chars||[]);GF.forEach(function(id){if(o[id]!=null)$(id).value=o[id]});$("gauto").checked=o.auto!==false;$("gdlauto").checked=!!o.dl;if(o.gm)setModel(o.gm);gms=o.gms||[];$("gmg").checked=!!o.gmg;updGmg()})}
+  if(!o)return;vibeSelection=o.vibeSelection&&typeof o.vibeSelection==="object"&&!Array.isArray(o.vibeSelection)?o.vibeSelection:{};$("gcsep").checked=o.sep!==false;$("gmanual").checked=!!o.manual;setChars(o.chars||[]);GF.forEach(function(id){if(o[id]!=null)$(id).value=o[id]});$("gauto").checked=o.auto!==false;$("gdlauto").checked=!!o.dl;if(o.gm)setModel(o.gm);gms=o.gms||[];$("gmg").checked=!!o.gmg;updGmg()})}
 GF.concat(["gauto","gdlauto","gmg"]).forEach(function(id){$(id).addEventListener("input",saveGenCfg);$(id).addEventListener("change",saveGenCfg)});
 $("gs").addEventListener("input",function(){renderGv()});
 function openGen(it){
   $("gs").value=it?it.str:$("gs").value;
   if(it&&it.neg){$("gn").value=it.neg;saveGenCfg()}
   fillGt(it?it.id:"");
-  renderGv(true);prefillNN();renderGc();renderGenLib();kvGet("token").then(function(t){if(t&&!$("gk").value)$("gk").value=t});
+  img2SavedOptions();renderGv(true);prefillNN();renderGc();renderGenLib();kvGet("token").then(function(t){if(t&&!$("gk").value)$("gk").value=t});
   showDlg("gd")}
 async function unzipFirst(buf){
   var dv=new DataView(buf),u=new Uint8Array(buf);
@@ -691,7 +1107,7 @@ function toJpeg(blob,max,q){max=max||1000;q=q||.88;return new Promise(function(r
     URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",q))};img.src=url})}
 async function generate(){
   var tk=$("gk").value.trim();
-  if(!tk){toast("请先填写 API 令牌");return}
+  if(!tk){toast("请先到顶栏「令牌设置」填写 NovelAI 令牌");return}
   var art=$("gs").value.trim(),ex=composeExtra();
   var prompt=[art,ex].filter(Boolean).join(", ");
   if(!prompt){toast("请先填写提示词");return}
@@ -705,8 +1121,9 @@ async function generate(){
     v4_prompt:{caption:{base_caption:prompt,char_captions:[]},use_coords:false,use_order:true},
     v4_negative_prompt:{caption:{base_caption:neg,char_captions:[]},legacy_uc:false}}};
   applyChars(body);
+  if(img2Base){try{var base=await img2Prepare();NovelAIImageToImage.apply(body,base.png,base.strength,base.noise)}catch(err){$("gres").textContent="图生图底图处理失败："+err.message;return}}
   var btn=$("gg"),box=$("gres");
-  try{var vb=collectVibes(body.model);lastTmpUsed=vb.tmp;lastMeta={m:body.model,z:$("gz").value,p:body.parameters.steps,c:body.parameters.scale,s:seed,e:ex,ch:sepOK(body.model)?charList():[],n:neg,v:vb.names};
+  try{var vb=collectVibes(body.model);lastTmpUsed=vb.tmp;lastMeta={m:body.model,z:$("gz").value,p:body.parameters.steps,c:body.parameters.scale,s:seed,e:ex,ch:sepOK(body.model)?charList():[],manual:$("gmanual").checked,n:neg,v:vb.names,img2img:!!img2Base,img2strength:base?base.strength:null,img2noise:base?base.noise:null};
     if(vb.img.length){var P=body.parameters;P.reference_image_multiple=vb.img;P.reference_strength_multiple=vb.str;P.reference_information_extracted_multiple=vb.ie;P.normalize_reference_strength_multiple=true}
   }catch(e){$("gres").textContent="生成失败："+e.message;$("gres").style.color="var(--acc)";return}
 btn.disabled=true;btn.textContent="生成中…";box.textContent="";box.style.color="";$("gdlrow").hidden=true;$("gsave").hidden=true;
@@ -744,7 +1161,7 @@ function showBig(src,it,idx){
   b2.onclick=function(e){e.stopPropagation();fetch(src).then(function(r){return r.blob()}).then(function(bl){saveAs(bl,"NAI-"+(m?m.s:Date.now()))})};c.appendChild(b2);
   if(m){var b=document.createElement("button");b.className="btn pri";b.style.marginTop="8px";b.textContent="套用这组参数去生图（含种子）";
     b.onclick=function(e){e.stopPropagation();closeDlg("big");closeDlg("dt");
-      setChars(m.ch||[]);$("gtp").value="";$("ge").value=m.e||"";$("gn").value=m.n||"";setModel(m.m);$("gz").value=m.z;$("gp").value=m.p;$("gc").value=m.c;$("gd2").value=m.s;
+      setChars(m.ch||[]);$("gmanual").checked=!!m.manual;$("gtp").value="";$("ge").value=m.e||"";$("gn").value=m.n||"";setModel(m.m);$("gz").value=m.z;$("gp").value=m.p;$("gc").value=m.c;$("gd2").value=m.s;
       saveGenCfg();$("gres").textContent="";$("gsave").hidden=true;openGen(it)};c.appendChild(b)}
   showDlg("big")}
 $("bigc").onclick=function(e){e.stopPropagation()};
@@ -831,14 +1248,15 @@ function updGmg(){$("gmgw").hidden=!$("gmg").checked;$("gm").disabled=$("gmg").c
 $("gmg").addEventListener("change",updGmg);updGmg();
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function generateGroup(){
-  var tk=$("gk").value.trim();if(!tk){toast("请先填写 API 令牌");return}
+  var tk=$("gk").value.trim();if(!tk){toast("请先到顶栏「令牌设置」填写 NovelAI 令牌");return}
   var art=$("gs").value.trim(),ex=composeExtra("nai-diffusion-4-5-full"),prompt=[art,ex].filter(Boolean).join(", ");
   if(!prompt){toast("请先填写提示词");return}
   var ms=MODELS.map(function(x){return x[0]}).filter(function(x){return gms.indexOf(x)>=0});
   if(!ms.length){toast("请先选择至少一个模型");return}
   kvSet("token",tk);
   var seed=parseInt($("gd2").value,10);if(isNaN(seed))seed=Math.floor(Math.random()*4294967295);
-  var neg=$("gn").value.trim(),btn=$("gg"),box=$("gres");
+  var neg=$("gn").value.trim(),btn=$("gg"),box=$("gres"),sharedImg2=null;
+  if(img2Base)try{sharedImg2=await img2Prepare()}catch(err){$("gres").textContent="图生图底图处理失败："+err.message;return}
   btn.disabled=true;box.innerHTML="";box.style.color="";$("gdlrow").hidden=true;$("gsave").hidden=true;
   var info=document.createElement("div");info.className="warn";info.textContent="共用种子 "+seed;box.appendChild(info);
   var grid=document.createElement("div");grid.className="gal";box.appendChild(grid);
@@ -847,10 +1265,11 @@ async function generateGroup(){
     var cell=document.createElement("div"),cap=document.createElement("div");cap.className="warn";cap.textContent=mLabel(model)+" 生成中…";cell.appendChild(cap);grid.appendChild(cell);
     try{
       var body=mkBody(prompt,seed,model),P=(applyChars(body),body.parameters),vb={img:[],names:[],tmp:[]},note="";
+      if(sharedImg2)NovelAIImageToImage.apply(body,sharedImg2.png,sharedImg2.strength,sharedImg2.noise);
       try{vb=collectVibes(model);if(vb.img.length){P.reference_image_multiple=vb.img;P.reference_strength_multiple=vb.str;P.reference_information_extracted_multiple=vb.ie;P.normalize_reference_strength_multiple=true}}
       catch(e){vb={img:[],names:[],tmp:[]};note="（没有适用的 Vibe，已不使用）"}
       var blob=await naiRequest(tk,body);await libPreview(blob);
-      var meta={m:model,z:$("gz").value,p:P.steps,c:P.scale,s:seed,e:ex,ch:sepOK(model)?charList():[],n:neg,v:vb.names},tmpU=vb.tmp||[];
+      var meta={m:model,z:$("gz").value,p:P.steps,c:P.scale,s:seed,e:ex,ch:sepOK(model)?charList():[],manual:$("gmanual").checked,n:neg,v:vb.names,img2img:!!sharedImg2,img2strength:sharedImg2?sharedImg2.strength:null,img2noise:sharedImg2?sharedImg2.noise:null},tmpU=vb.tmp||[];
       var im=document.createElement("img");im.src=URL.createObjectURL(blob);im.alt=mLabel(model);im.style.cursor="default";cell.insertBefore(im,cap);
       cap.textContent=mLabel(model)+note;
       var rw=document.createElement("div");rw.style.cssText="display:flex;gap:6px;margin-top:4px";cell.appendChild(rw);
@@ -872,7 +1291,7 @@ function addToLib(v){if(lib.vibes.some(function(x){return sameEnc(x,v)}))return 
 function addToTmp(v){
   var it=targetEntry();
   if(tmpVibes.some(function(x){return sameEnc(x,v)})||((it&&it.vibes)||[]).some(function(x){return sameEnc(x,v)}))return false;
-  tmpVibes.push(clone(v));return true}
+  var added=clone(v);tmpVibes.push(added);resetNewVibeSelection(added);return true}
 function twoStep(b,fn){var t=b.textContent;b.onclick=function(){if(b.dataset.ok)fn();else{b.dataset.ok=1;b.textContent="再点确认";setTimeout(function(){b.dataset.ok="";b.textContent=t},3000)}}}
 $("lvf").onchange=function(){
   Array.prototype.forEach.call(this.files,function(f){
@@ -961,7 +1380,7 @@ $("vmg").onclick=async function(){
   if(!vmImgs.length){toast("先选至少一张图片");return}
   if(!vmMs.length){toast("先选至少一个模型");return}
   var tk=$("gk").value.trim()||(await kvGet("token"))||"";
-  if(!tk){toast("请先在「生图」里填写 API 令牌");return}
+  if(!tk){toast("请先到顶栏「令牌设置」填写 NovelAI 令牌");return}
   var btn=$("vmg"),total=vmImgs.length*vmMs.length;
   if(!vmOk){vmOk=1;btn.textContent="确认：约消耗 "+total*2+" Anlas";setTimeout(function(){if(vmOk){vmOk=0;if(!vmBusy)btn.textContent="开始制作"}},4000);return}
   vmOk=0;vmBusy=true;btn.disabled=true;
@@ -1092,15 +1511,10 @@ function renderLib(kind){
 /* ---- 角色栏：每个角色单独发送（V4 及以后的模型支持） ---- */
 var gChars=[];
 function sepOK(m){m=m||getModel();return $("gcsep").checked&&!/nai-diffusion-(2|3)|furry/.test(m)}
-function charList(){return gChars.map(function(c){return {text:(c.text||"").trim(),uc:(c.uc||"").trim(),lib:c.lib||""}}).filter(function(c){return c.text})}
-function setChars(a){gChars=(a||[]).slice(0,6).map(function(c){return {lib:c.lib||"",text:c.text||"",uc:c.uc||"",open:!!c.uc}});renderGc()}
-function applyChars(body){
-  var cs=charList();if(!cs.length||!sepOK(body.model))return;
-  var P=body.parameters;
-  P.v4_prompt.caption.char_captions=cs.map(function(c){return {char_caption:c.text,centers:[{x:.5,y:.5}]}});
-  P.v4_negative_prompt.caption.char_captions=cs.map(function(c){return {char_caption:c.uc,centers:[{x:.5,y:.5}]}});
-  P.characterPrompts=cs.map(function(c){return {prompt:c.text,uc:c.uc,center:{x:.5,y:.5},enabled:true}});
-  P.use_coords=false}
+function charList(){return gChars.map(function(c){return {text:(c.text||"").trim(),uc:(c.uc||"").trim(),lib:c.lib||"",pos:NaiCharacterPosition.position(c.pos)}}).filter(function(c){return c.text})}
+function setChars(a){gChars=(a||[]).slice(0,6).map(function(c){return {lib:c.lib||"",text:c.text||"",uc:c.uc||"",pos:NaiCharacterPosition.position(c.pos),open:!!c.uc}});renderGc()}
+function applyChars(body){var cs=charList();if(!cs.length||!sepOK(body.model))return;NaiCharacterPosition.apply(body,cs,$("gmanual").checked)}
+$("gmanual").addEventListener("change",function(){saveGenCfg();renderGc();updGpv()});
 function updGpv(){
   var n=charList().length,sep=sepOK();
   $("gpv").textContent="主提示词附加："+(composeExtra()||"（空）")+(n?(sep?"　｜　单独发送的角色："+n+" 个":($("gcsep").checked?"　｜　当前模型不支持角色栏，角色已拼进主提示词":"")):"")}
@@ -1120,24 +1534,128 @@ function renderGc(){
     bu.onclick=function(){c.open=!c.open;tu.hidden=!c.open;if(c.open)tu.focus()};hd.appendChild(bu);
     var bd=document.createElement("button");bd.type="button";bd.className="ib";bd.textContent="移除";
     bd.onclick=function(){gChars.splice(i,1);saveGenCfg();renderGc();renderGenLib()};hd.appendChild(bd);
-    w.appendChild(ta);w.appendChild(tu);h.appendChild(w)});
-  $("gca").hidden=gChars.length>=6;updGpv()}
-$("gca").onclick=function(){if(gChars.length>=6)return;gChars.push({lib:"",text:"",uc:"",open:false});saveGenCfg();renderGc();var t=$("gcl").querySelectorAll("textarea");if(t.length)t[t.length-2].focus()};
+    w.appendChild(ta);w.appendChild(tu);
+    if($("gmanual").checked){
+      var grid=document.createElement("div");grid.className="position-grid";grid.setAttribute("role","group");grid.setAttribute("aria-label","角色 "+(i+1)+" 站位");
+      for(var y=0;y<5;y++)for(var x=0;x<5;x++)(function(cx,cy){
+        var pos=NaiCharacterPosition.center(cx,cy),cell=document.createElement("button");cell.type="button";cell.className="position-cell";
+        cell.textContent="ABCDE"[cx]+(cy+1);cell.setAttribute("aria-pressed",String(NaiCharacterPosition.label(c.pos)===cell.textContent));
+        cell.onclick=function(){c.pos=pos;saveGenCfg();renderGc()};grid.appendChild(cell)
+      })(x,y);
+      w.appendChild(grid)
+    }h.appendChild(w)});
+  $("gca").hidden=gChars.length>=6;updGpv();wardrobeTargets()}
+$("gca").onclick=function(){if(gChars.length>=6)return;gChars.push({lib:"",text:"",uc:"",pos:{x:0.5,y:0.5},open:false});saveGenCfg();renderGc();var t=$("gcl").querySelectorAll("textarea");if(t.length)t[t.length-2].focus()};
 $("gcsep").addEventListener("change",function(){saveGenCfg();updGpv()});
 $("gm").addEventListener("change",updGpv);
 function composeExtra(m){
   var p=sepOK(m)?[]:charList().map(function(c){return c.text});
   var t=lib.prompts.filter(function(x){return x.id===$("gtp").value})[0];if(t)p.push(t.text);
   var e=$("ge").value.trim();if(e)p.push(e);return p.join(", ")}
+/* ---- 阶段 G：服装外观库；独立本机存档，不接入生图请求 ---- */
+var wardrobeRecords=[],wardrobeCurrent={},wardrobeReference="",wardrobeReady=false,wardrobeRefBusy=false,wardrobeRefVersion=0,wardrobeTargetChars=[];
+function wardrobeId(key){return key.charAt(0).toUpperCase()+key.slice(1)}
+function wardrobeOption(select,value,text){var o=document.createElement("option");o.value=value;o.textContent=text;select.appendChild(o)}
+function wardrobeCopy(outfit){var o={extra:typeof outfit.extra==="string"?outfit.extra:""};Wardrobe.slots.forEach(function(s){var v=outfit[s.key];o[s.key]=v&&typeof v.en==="string"?{zh:typeof v.zh==="string"?v.zh:v.en,en:v.en}:null});return o}
+function wardrobeLocks(){var o={};Wardrobe.slots.forEach(function(s){o[s.key]=$("wardrobeLock"+wardrobeId(s.key)).checked});return o}
+function wardrobePreview(){
+  $("wardrobePreview").textContent=Wardrobe.outfitToTags(wardrobeCurrent)||"（尚未选择服装）";
+  $("wardrobeChinese").textContent=Wardrobe.slots.map(function(s){var v=wardrobeCurrent[s.key];return s.zh+"："+(v?v.zh:"未选")}).join("；")+(wardrobeCurrent.extra?"；自定义："+wardrobeCurrent.extra:"");
+  $("wardrobeSave").disabled=!wardrobeReady||wardrobeRefBusy
+}
+function wardrobeEditor(){
+  var pool=Wardrobe.styles[$("wardrobeStyle").value],detail=$("wardrobeMode").value==="detail";
+  $("wardrobeRandomActions").hidden=detail;
+  Wardrobe.slots.forEach(function(s){var sl=$("wardrobe"+wardrobeId(s.key)),v=wardrobeCurrent[s.key];sl.innerHTML="";wardrobeOption(sl,"","不选择");
+    pool[s.key].forEach(function(x){wardrobeOption(sl,x.en,x.zh+" · "+x.en)});
+    if(v&&!pool[s.key].some(function(x){return x.en===v.en}))wardrobeOption(sl,v.en,v.zh+" · "+v.en+"（保留）");
+    sl.value=v?v.en:"";sl.disabled=!detail
+  });$("wardrobeExtra").value=wardrobeCurrent.extra||"";wardrobePreview()
+}
+function wardrobeTargets(){
+  var sl=$("wardrobeTarget"),old=sl.value,chosen=old.indexOf("role:")===0?wardrobeTargetChars[Number(old.slice(5))]:null;
+  sl.innerHTML="";wardrobeOption(sl,"main","主提示词");wardrobeTargetChars=gChars.slice();
+  gChars.forEach(function(c,i){var person=lib.chars.filter(function(x){return x.id===c.lib})[0];wardrobeOption(sl,"role:"+i,"角色 "+(i+1)+(person?"："+person.name:"（自定义）"))});
+  var at=chosen?gChars.indexOf(chosen):-1;sl.value=at>=0?"role:"+at:"main"
+}
+function wardrobeOwners(){
+  var sl=$("wardrobeOwner"),v=sl.value,old=sl.options[sl.selectedIndex],label=old?old.textContent:"已不在人物库";sl.innerHTML="";wardrobeOption(sl,"","不归属人物");
+  lib.chars.forEach(function(x){wardrobeOption(sl,x.id,x.name)});
+  if(v&&!lib.chars.some(function(x){return x.id===v}))wardrobeOption(sl,v,label);
+  sl.value=v;wardrobeTargets()
+}
+function wardrobeWear(outfit){
+  var tags=Wardrobe.outfitToTags(outfit);if(!tags){toast("请先选择或抽取服装");return}
+  var target=$("wardrobeTarget").value;
+  if(target==="main")$("ge").value=Wardrobe.appendTags($("ge").value,tags);
+  else{var c=wardrobeTargetChars[Number(target.slice(5))];if(!c||gChars.indexOf(c)<0){wardrobeTargets();toast("目标角色已移除，请重新选择");return}c.text=Wardrobe.appendTags(c.text,tags);renderGc()}
+  saveGenCfg();updGpv();toast("已追加服装标签")
+}
+function wardrobeValidReference(src){return typeof src==="string"&&src.length<=Math.ceil(2*1024*1024/3)*4+32&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src)}
+function wardrobeSetReference(src){
+  wardrobeRefVersion++;wardrobeRefBusy=false;wardrobeReference=wardrobeValidReference(src)?src:"";
+  var im=$("wardrobeReferencePreview");im.hidden=!wardrobeReference;if(wardrobeReference)im.src=wardrobeReference;else im.removeAttribute("src");
+  $("wardrobeReferenceStatus").textContent=wardrobeReference?"参考图仅供本机查看，不参与生成":"未选择参考图";wardrobePreview()
+}
+function wardrobeReadReference(file){
+  if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>2*1024*1024){toast("请选择不超过 2MB 的 PNG/JPG/WebP 图片");return}
+  var version=++wardrobeRefVersion,reader=new FileReader();wardrobeRefBusy=true;wardrobePreview();$("wardrobeReferenceStatus").textContent="正在读取参考图…";
+  function fail(){if(version!==wardrobeRefVersion)return;wardrobeRefBusy=false;wardrobePreview();$("wardrobeReferenceStatus").textContent="参考图读取失败，请重新选择；原参考图保留"}
+  reader.onerror=reader.onabort=fail;reader.onload=function(){if(version!==wardrobeRefVersion)return;if(!wardrobeValidReference(reader.result)){fail();return}
+    var im=new Image();im.onerror=fail;im.onload=function(){if(version===wardrobeRefVersion)wardrobeSetReference(reader.result)};im.src=reader.result
+  };reader.readAsDataURL(file)
+}
+function wardrobePersist(){kvSet("wardrobe",wardrobeRecords);renderWardrobeArchive()}
+function wardrobeRemove(id,removed){var x=wardrobeRecords.filter(function(r){return r.id===id})[0];if(!x)return;x.removedAt=removed?Date.now():null;wardrobePersist();toast(removed?"已移到「已移除」，可恢复":"已恢复服装存档")}
+function wardrobeLoad(x){
+  wardrobeCurrent=wardrobeCopy(x.outfit);$("wardrobeStyle").value=Wardrobe.styles[x.style]?x.style:"sweet";$("wardrobeName").value=x.name;
+  wardrobeOwners();if(x.owner&&!Array.prototype.some.call($("wardrobeOwner").options,function(o){return o.value===x.owner}))wardrobeOption($("wardrobeOwner"),x.owner,x.ownerName||"已不在人物库");$("wardrobeOwner").value=x.owner||"";
+  wardrobeSetReference(x.reference);wardrobeEditor();toast("已载入编辑区；存档会另存为新套装")
+}
+function renderWardrobeArchive(){
+  [false,true].forEach(function(removed){var h=$(removed?"wardrobeRemoved":"wardrobeArchives"),groups=Object.create(null);h.innerHTML="";
+    wardrobeRecords.filter(function(x){return !!x.removedAt===removed}).forEach(function(x){(groups[x.owner||""]=groups[x.owner||""]||[]).push(x)});
+    var keys=Object.keys(groups);if(!keys.length){h.textContent=removed?"（没有已移除的服装）":"（尚无服装存档）";return}
+    keys.forEach(function(owner){var group=document.createElement("div");group.className="gcb";var title=document.createElement("b"),person=lib.chars.filter(function(p){return p.id===owner})[0];title.textContent=owner?(person?person.name:(groups[owner][0].ownerName||"未知人物")+"（已不在人物库）"):"未归属人物";group.appendChild(title);
+      groups[owner].forEach(function(x){var box=document.createElement("div");box.className="gcb";var name=document.createElement("b");name.textContent=x.name;box.appendChild(name);
+        var tags=document.createElement("div");tags.className="str";tags.textContent=Wardrobe.outfitToTags(x.outfit);box.appendChild(tags);
+        if(wardrobeValidReference(x.reference)){var im=document.createElement("img");im.src=x.reference;im.alt=x.name+" · 参考图（只供查看）";im.loading="lazy";im.style.cssText="max-width:100%;max-height:140px;object-fit:contain";box.appendChild(im)}
+        var row=document.createElement("div");row.className="row";
+        function button(text,fn){var b=document.createElement("button");b.type="button";b.className="btn";b.textContent=text;b.onclick=fn;row.appendChild(b)}
+        if(removed)button("恢复",function(){wardrobeRemove(x.id,false)});
+        else{button("载入",function(){wardrobeLoad(x)});button("穿上",function(){wardrobeWear(x.outfit)});button("移除",function(){wardrobeRemove(x.id,true)})}
+        box.appendChild(row);group.appendChild(box)
+      });h.appendChild(group)
+    })
+  })
+}
+function wardrobeInit(){
+  Object.keys(Wardrobe.styles).forEach(function(k){wardrobeOption($("wardrobeStyle"),k,Wardrobe.styles[k].zh)});$("wardrobeStyle").value="sweet";
+  $("wardrobeMode").onchange=wardrobeEditor;
+  $("wardrobeStyle").onchange=function(){var pool=Wardrobe.styles[this.value],locks=wardrobeLocks();Wardrobe.slots.forEach(function(s){var v=wardrobeCurrent[s.key];if(v&&!locks[s.key]&&!pool[s.key].some(function(x){return x.en===v.en}))wardrobeCurrent[s.key]=null});wardrobeEditor()};
+  $("wardrobeRandom").onclick=function(){wardrobeCurrent=Wardrobe.randomOutfit($("wardrobeStyle").value,wardrobeCurrent,wardrobeLocks());wardrobeEditor()};
+  Wardrobe.slots.forEach(function(s){$("wardrobe"+wardrobeId(s.key)).onchange=function(){var value=this.value;wardrobeCurrent[s.key]=Wardrobe.styles[$("wardrobeStyle").value][s.key].filter(function(x){return x.en===value})[0]||(wardrobeCurrent[s.key]&&wardrobeCurrent[s.key].en===value?wardrobeCurrent[s.key]:null);wardrobePreview()}});
+  $("wardrobeExtra").oninput=function(){wardrobeCurrent.extra=this.value;wardrobePreview()};$("wardrobeWear").onclick=function(){wardrobeWear(wardrobeCurrent)};
+  $("wardrobeReference").onchange=function(){var f=this.files[0];this.value="";wardrobeReadReference(f)};$("wardrobeReferenceClear").onclick=function(){wardrobeSetReference("")};
+  $("wardrobeSave").onclick=function(){
+    if(!wardrobeReady||wardrobeRefBusy)return;var name=$("wardrobeName").value.trim();if(!name){toast("请填写服装存档名称");$("wardrobeName").focus();return}if(!Wardrobe.outfitToTags(wardrobeCurrent)){toast("请先选择或抽取服装");return}
+    var owner=$("wardrobeOwner").value,sl=$("wardrobeOwner"),label=sl.options[sl.selectedIndex];wardrobeRecords.push({id:uid(),name:name,owner:owner,ownerName:owner&&label?label.textContent:"",style:$("wardrobeStyle").value,outfit:wardrobeCopy(wardrobeCurrent),reference:wardrobeReference,createdAt:Date.now(),removedAt:null});wardrobePersist();$("wardrobeName").value="";wardrobeSetReference("");toast("已存档到本机浏览器")
+  };wardrobeEditor()
+}
+function wardrobeValidRecord(x){return x&&typeof x.id==="string"&&typeof x.name==="string"&&x.outfit&&typeof x.outfit==="object"}
+function loadWardrobe(){return kvGet("wardrobe").then(function(records){wardrobeRecords=Array.isArray(records)?records.filter(wardrobeValidRecord):[];wardrobeReady=true;$("wardrobeStatus").textContent="服装存档保存在此浏览器，可随「导出备份」保存并导入恢复";wardrobePreview();renderWardrobeArchive()})}
+wardrobeInit();
+
+
 function renderGenLib(){
   var h=$("gch");h.innerHTML="";if(!lib.chars.length)h.textContent="（还没有人物）";
   lib.chars.forEach(function(x){var b=document.createElement("button");b.className="chip"+(gSel.indexOf(x.id)>=0?" on":"");b.textContent=x.name;
     b.onclick=function(){var k=-1;gChars.forEach(function(c,j){if(c.lib===x.id)k=j});
-      if(k>=0)gChars.splice(k,1);else{if(gChars.length>=6){toast("最多 6 个角色");return}gChars.push({lib:x.id,text:x.text,uc:"",open:false})}
+      if(k>=0)gChars.splice(k,1);else{if(gChars.length>=6){toast("最多 6 个角色");return}gChars.push({lib:x.id,text:x.text,uc:"",pos:{x:0.5,y:0.5},open:false})}
       saveGenCfg();renderGc();renderGenLib()};h.appendChild(b)});
   var sl=$("gtp"),v=sl.value;sl.innerHTML="";var o=document.createElement("option");o.value="";o.textContent="不使用";sl.appendChild(o);
   lib.prompts.forEach(function(x){var e=document.createElement("option");e.value=x.id;e.textContent=x.name;sl.appendChild(e)});
-  sl.value=v;updGpv();renderGenVibeLib();renderGenNeg()}
+  sl.value=v;updGpv();renderGenVibeLib();renderGenNeg();wardrobeOwners();renderWardrobeArchive()}
 function renderGenNeg(){
   var h=$("gnl");h.innerHTML="";if(!lib.negs.length){h.textContent="（负面词库还是空的，在「负面词」页新建，或点下面「把当前负面词存入库」）";return}
   var cur=norm($("gn").value);
@@ -1240,7 +1758,7 @@ async function naiRequest(tk,body){
   return unzipFirst(await r.arrayBuffer())}
 async function refGen(it,btn){
   var tk=(await kvGet("token"))||$("gk").value.trim();
-  if(!tk){toast("请先在「生图」里填写并保存 API 令牌");return}
+  if(!tk){toast("请先到顶栏「令牌设置」填写并保存 NovelAI 令牌");return}
   var extra=$("ge").value.trim()||"1girl, solo",prompt=it.str+", "+extra,n=0;
   btn.disabled=true;
   for(var i=0;i<3;i++){
@@ -1254,9 +1772,12 @@ async function refGen(it,btn){
 var CLOUD_URL="https://yrhefhwmwirohbccoybm.supabase.co",CLOUD_KEY="sb_publishable_s_PM8ZRiFAY79t8VRX2o6g_ldWBVdus";
 var cl={cfg:null,ses:null,st:{who:"",cur:"",sh:{}},busy:false,again:false,timer:null,hold:null,okDel:false,last:0,err:""};
 function clWho(){return cl.cfg&&cl.ses?cl.cfg.url+"|"+cl.ses.email:""}
+/* 回收站只在本机和备份中保留。复制顶层字段，不修改本机 item；旧记录不补字段。 */
+function clItemData(item){
+  var data={};Object.keys(item).forEach(function(k){if(k!=="trashImgs")data[k]=item[k]});return data}
 function clAll(){
   var m={};
-  function put(kind,arr){arr.forEach(function(x){if(!x.id)x.id=uid();m[kind+":"+x.id]=x})}
+  function put(kind,arr){arr.forEach(function(x){if(!x.id)x.id=uid();m[kind+":"+x.id]=kind==="item"?clItemData(x):x})}
   put("item",items);put("prompt",lib.prompts);put("neg",lib.negs);put("char",lib.chars);put("vibe",lib.vibes);
   m["meta:marked"]={id:"marked",list:lib.marked};return m}
 function clFp(v){
@@ -1299,8 +1820,8 @@ async function clFetch(path,opt,retried){
 function clApply(upd,rm){
   if(upd["meta:marked"]){lib.marked=upd["meta:marked"].list||[];delete upd["meta:marked"]}
   function fix(arr,kind){
-    var out=arr.filter(function(x){return !rm[kind+":"+x.id]}).map(function(x){var k=kind+":"+x.id;if(upd[k]){var v=upd[k];delete upd[k];return v}return x});
-    Object.keys(upd).forEach(function(k){if(k.indexOf(kind+":")===0){out.unshift(upd[k]);delete upd[k]}});return out}
+    var out=arr.filter(function(x){return !rm[kind+":"+x.id]}).map(function(x){var k=kind+":"+x.id;if(upd[k]){var v=upd[k];if(kind==="item"){v=clItemData(v);if(Object.prototype.hasOwnProperty.call(x,"trashImgs"))v.trashImgs=x.trashImgs}delete upd[k];return v}return x});
+    Object.keys(upd).forEach(function(k){if(k.indexOf(kind+":")===0){out.unshift(kind==="item"?clItemData(upd[k]):upd[k]);delete upd[k]}});return out}
   items=fix(items,"item");lib.prompts=fix(lib.prompts,"prompt");lib.negs=fix(lib.negs,"neg");lib.chars=fix(lib.chars,"char");lib.vibes=fix(lib.vibes,"vibe");
   kvSet("items",items);kvSet("lib",lib);render();renderGenLib()}
 async function clSync(){
@@ -1331,7 +1852,7 @@ async function clSync(){
         var q=ids.slice(i,i+8).map(function(z){return '"'+z+'"'}).join(",");
         var r2=await clFetch("/rest/v1/asf_records?select=kind,id,data,updated_at&deleted=is.false&kind=eq."+kind+"&id=in.("+encodeURIComponent(q)+")");
         if(!r2.ok)throw await clErr(r2);
-        (await r2.json()).forEach(function(x){if(!x.data)return;var k=x.kind+":"+x.id;upd[k]=x.data;sh[k]={f:clFp(x.data),t:x.updated_at};changed=true})}}
+        (await r2.json()).forEach(function(x){if(!x.data)return;var k=x.kind+":"+x.id;upd[k]=x.data;sh[k]={f:clFp(x.kind==="item"?clItemData(x.data):x.data),t:x.updated_at};changed=true})}}
     if(changed)clApply(upd,rm);
     /* 3. 把本机的改动传上去 */
     var dirty=Object.keys(sh).filter(function(k){return sh[k].d});
@@ -1398,7 +1919,7 @@ function cloudInit(){
   setInterval(function(){if(cl.ses&&!document.hidden&&navigator.onLine!==false)clSync()},60000)}
 
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
-openDB().then(load).then(function(d){items=d;loadGenCfg();return kvGet("lib")}).then(function(l){if(l){lib=l;lib.prompts=lib.prompts||[];lib.chars=lib.chars||[];lib.marked=lib.marked||[];lib.vibes=lib.vibes||[];lib.negs=lib.negs||[]}setView("gallery");renderGenLib();cloudInit()});
+openDB().then(load).then(function(d){items=d;loadGenCfg();return kvGet("lib")}).then(function(l){if(l){lib=l;lib.prompts=lib.prompts||[];lib.chars=lib.chars||[];lib.marked=lib.marked||[];lib.vibes=lib.vibes||[];lib.negs=lib.negs||[]}setView("gallery");renderGenLib();cloudInit();return loadWardrobe()});
 })();
 </script>
 </body>

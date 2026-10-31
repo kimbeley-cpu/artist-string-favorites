@@ -1,0 +1,29 @@
+name: Production validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Production identity and UI regression
+        run: node tests/verify-production.mjs
+      - name: PNG metadata
+        run: node tests/verify-png.mjs
+      - name: Character positions
+        run: node tests/verify-characters.mjs
+      - name: Image recycle
+        run: node tests/verify-images.mjs
+      - name: Image to image
+        run: node tests/verify-img2img.mjs
+      - name: Local wardrobe and backups
+        run: node tests/verify-wardrobe.mjs
+      - name: Cloud safety and legacy data
+        run: node tests/verify-cloud.mjs
