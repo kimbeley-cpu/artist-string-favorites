@@ -254,9 +254,12 @@ dialog[open]{display:block}
 
 <dialog id="tokenDialog" aria-labelledby="tokenTitle"><div class="in">
   <h2 id="tokenTitle">NovelAI 令牌设置</h2>
-  <label for="gk">NovelAI API 令牌（pst- 开头）</label>
+  <label for="gk">NovelAI API 令牌（官方 pst- 开头；拼车平台的 NAI- 开头）</label>
   <input class="f" id="gk" type="password" placeholder="只保存在当前浏览器" autocomplete="off" spellcheck="false">
-  <div class="warn">令牌只保存在本机浏览器，只有使用 NovelAI 生图或 Vibe 编码时才发往 NovelAI 官方接口；不进入 Supabase、导出或日志。</div>
+  <label for="gb">接口地址（Base URL）</label>
+  <input class="f" id="gb" type="url" placeholder="https://image.novelai.net" autocomplete="off" spellcheck="false">
+  <div class="note">留空＝NovelAI 官方。拼车平台填它给的 Base，比如 https://nai.pkppkq.bond</div>
+  <div class="warn">令牌和地址只保存在本机浏览器，只有使用 NovelAI 生图或 Vibe 编码时才发往上面这个接口地址；不进入 Supabase、导出或日志。</div>
   <div class="note" id="tokenStatus" role="status">本机令牌状态读取中…</div>
   <div class="row"><button class="btn danger" type="button" id="tokenClear">清除本机令牌</button><button class="btn" type="button" id="tokenClose">关闭</button><button class="btn pri" type="button" id="tokenSave">保存到本机</button></div>
 </div></dialog>
@@ -515,7 +518,14 @@ var $=function(id){return document.getElementById(id)};
 function refreshTokenStatus(){
   $("tokenStatus").textContent=$("gk").value.trim()?"本机浏览器已设置令牌":"本机浏览器尚未设置令牌";
 }
+var NAI_OFFICIAL="https://image.novelai.net",naiBaseUrl=NAI_OFFICIAL;
+function cleanBase(b){b=String(b||"").trim().replace(/\/+$/,"");return /^https:\/\/[^\s/]+(\/[^\s]*)?$/.test(b)?b:""}
+async function naiUrl(path){var b="";try{b=cleanBase(await kvGet("naiBase"))}catch(e){}return (b||NAI_OFFICIAL)+path}
+function reloadSavedBase(){
+  return Promise.resolve(kvGet("naiBase")).then(function(b){naiBaseUrl=cleanBase(b)||NAI_OFFICIAL;if($("gb"))$("gb").value=naiBaseUrl===NAI_OFFICIAL?"":naiBaseUrl});
+}
 function reloadSavedToken(){
+  reloadSavedBase();
   return kvGet("token").then(function(t){$("gk").value=typeof t==="string"?t:"";refreshTokenStatus()});
 }
 $("tokenSettings").onclick=function(){
@@ -524,7 +534,10 @@ $("tokenSettings").onclick=function(){
 $("tokenSave").onclick=function(){
   var token=$("gk").value.trim();
   if(!token){toast("请填写 NovelAI 令牌，或点击清除");return}
-  kvSet("token",token);refreshTokenStatus();closeDlg("tokenDialog");toast("令牌已保存到本机浏览器");
+  var rawBase=$("gb").value.trim(),base=rawBase?cleanBase(rawBase):NAI_OFFICIAL;
+  if(!base){toast("接口地址要以 https:// 开头");return}
+  kvSet("token",token);kvSet("naiBase",base===NAI_OFFICIAL?null:base);naiBaseUrl=base;
+  refreshTokenStatus();closeDlg("tokenDialog");toast("令牌和接口地址已保存到本机浏览器");
 };
 $("tokenClear").onclick=function(){
   $("gk").value="";kvSet("token",null);refreshTokenStatus();toast("已清除本机令牌");
@@ -1128,7 +1141,7 @@ async function generate(){
   }catch(e){$("gres").textContent="生成失败："+e.message;$("gres").style.color="var(--acc)";return}
 btn.disabled=true;btn.textContent="生成中…";box.textContent="";box.style.color="";$("gdlrow").hidden=true;$("gsave").hidden=true;
   try{
-    var r=await fetch("https://image.novelai.net/ai/generate-image",{method:"POST",headers:{"Authorization":"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify(body)});
+    var r=await fetch(await naiUrl("/ai/generate-image"),{method:"POST",headers:{"Authorization":"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify(body)});
     if(!r.ok){var t="";try{t=(await r.text()).slice(0,200)}catch(e){}
       var m={401:"令牌无效或已过期",402:"Anlas 不足或订阅不可用",429:"请求太频繁，稍后再试"}[r.status]||"请求被拒绝";
       throw new Error(m+"（"+r.status+"）"+(t?" "+t:""))}
@@ -1370,7 +1383,7 @@ $("vm").addEventListener("paste",function(e){
   if(fs.length){e.preventDefault();vmAdd(fs)}});
 function b64(buf){var u=new Uint8Array(buf),s="";for(var i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
 async function encodeVibe(tk,png,model,ie){
-  var r=await fetch("https://image.novelai.net/ai/encode-vibe",{method:"POST",headers:{"Authorization":"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify({image:png,information_extracted:ie,model:model})});
+  var r=await fetch(await naiUrl("/ai/encode-vibe"),{method:"POST",headers:{"Authorization":"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify({image:png,information_extracted:ie,model:model})});
   if(!r.ok){var t="";try{t=(await r.text()).slice(0,160)}catch(e){}
     throw new Error(({401:"令牌无效或已过期",402:"Anlas 不足或订阅不可用",429:"请求太频繁，稍后再试"}[r.status]||"请求被拒绝")+"（"+r.status+"）"+(t?" "+t:""))}
   var buf=await r.arrayBuffer();if(!buf.byteLength)throw new Error("接口返回了空内容");return b64(buf)}
@@ -1753,7 +1766,7 @@ function mkBody(prompt,seed,model){
     v4_prompt:{caption:{base_caption:prompt,char_captions:[]},use_coords:false,use_order:true},
     v4_negative_prompt:{caption:{base_caption:neg,char_captions:[]},legacy_uc:false}}}}
 async function naiRequest(tk,body){
-  var r=await fetch("https://image.novelai.net/ai/generate-image",{method:"POST",headers:{"Authorization":"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify(body)});
+  var r=await fetch(await naiUrl("/ai/generate-image"),{method:"POST",headers:{"Authorization":"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify(body)});
   if(!r.ok){var m={401:"令牌无效或已过期",402:"Anlas 不足或订阅不可用",429:"请求太频繁"}[r.status]||"请求被拒绝";throw new Error(m+"（"+r.status+"）")}
   return unzipFirst(await r.arrayBuffer())}
 async function refGen(it,btn){
