@@ -936,7 +936,7 @@ $("gvf").onchange=function(){
     var fr=new FileReader();
     fr.onload=function(){try{parseVibes(fr.result,f.name).forEach(function(v){if(addToTmp(v)){if(addToLib(v))saveLib()}});renderGenVibeLib();renderGv(true)}catch(e){toast("读取失败："+e.message)}};
     fr.readAsText(f)});this.value=""};
-function prefillNN(){var it=targetEntry();$("gname").value=it?(it.name||""):"";$("gnote").value=it?(it.note||""):""}
+var nnFor="";function prefillNN(){var it=targetEntry();nnFor=it?it.id:"";$("gname").value=it?(it.name||""):"";$("gnote").value=it?(it.note||""):""}
 
 /* ---- Stage C: imported NovelAI PNG parameters; no file uploads ---- */
 var pngLoaded=null;
@@ -1097,15 +1097,16 @@ function loadGenCfg(){kvGet("gen").then(function(o){
   if(!o)return;vibeSelection=o.vibeSelection&&typeof o.vibeSelection==="object"&&!Array.isArray(o.vibeSelection)?o.vibeSelection:{};vibeStrength=o.vibeStrength&&typeof o.vibeStrength==="object"&&!Array.isArray(o.vibeStrength)?o.vibeStrength:{};$("gcsep").checked=o.sep!==false;$("gmanual").checked=!!o.manual;setChars(o.chars||[]);GF.forEach(function(id){if(o[id]!=null)$(id).value=o[id]});$("gauto").checked=o.auto!==false;$("gdlauto").checked=!!o.dl;if(o.gm)setModel(o.gm);gms=o.gms||[];$("gmg").checked=!!o.gmg;updGmg()})}
 GF.concat(["gauto","gdlauto","gmg"]).forEach(function(id){$(id).addEventListener("input",saveGenCfg);$(id).addEventListener("change",saveGenCfg)});
 $("gs").addEventListener("input",function(){renderGv();syncGsp();syncGt()});
-/* 2026-12-31 小克：手动改/粘贴画师串后，「保存到」跟着走——对上哪张卡就选哪张，对不上就回到「自动」，免得还存进先前选的那张 */
-function syncGt(){var id=$("gt").value;if(!id)return;var cur=items.filter(function(x){return x.id===id})[0];
-  if(cur&&norm(cur.str)===norm($("gs").value))return;$("gt").value=$("gsp").value||""}
+/* 2026-12-31 小克：换了画师串，下面的「名称」「备注」也要跟着换成那张卡的（以前留着上一张的，保存时会把别的卡改名成上一张的名字）。手动改/粘贴画师串后，「保存到」跟着走——对上哪张卡就选哪张，对不上就回到「自动」，免得还存进先前选的那张 */
+function syncGt(){var id=$("gt").value,cur=id?items.filter(function(x){return x.id===id})[0]:null;
+  if(id&&!(cur&&norm(cur.str)===norm($("gs").value)))$("gt").value=$("gsp").value||"";
+  var t=targetEntry();if((t?t.id:"")!==nnFor)prefillNN()}
 /* 2026-12-30 小克：画师串也像提示词模板一样，下拉直接切换收藏里的画师串 */
 function fillGsp(){var sl=$("gsp");sl.innerHTML="";var o=document.createElement("option");o.value="";o.textContent="手动输入（不从收藏里选）";sl.appendChild(o);
   items.forEach(function(x){if(!x.str)return;var e=document.createElement("option");e.value=x.id;e.textContent=x.name||x.str.slice(0,30);sl.appendChild(e)});syncGsp()}
 function syncGsp(){var k=norm($("gs").value),m=k?items.filter(function(x){return norm(x.str)===k})[0]:null;$("gsp").value=m?m.id:""}
 $("gsp").onchange=function(){var id=this.value;if(!id)return;var it=items.filter(function(x){return x.id===id})[0];if(!it)return;
-  $("gs").value=it.str;if(it.neg){$("gn").value=it.neg;saveGenCfg();renderGenNeg()}fillGt(it.id);renderGv(true)};
+  $("gs").value=it.str;if(it.neg){$("gn").value=it.neg;saveGenCfg();renderGenNeg()}fillGt(it.id);prefillNN();renderGv(true)};
 function openGen(it){
   $("gs").value=it?it.str:$("gs").value;
   if(it&&it.neg){$("gn").value=it.neg;saveGenCfg()}
