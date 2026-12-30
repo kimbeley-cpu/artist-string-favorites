@@ -1096,7 +1096,10 @@ function saveGenCfg(){var o={vibeSelection:vibeSelection,vibeStrength:vibeStreng
 function loadGenCfg(){kvGet("gen").then(function(o){
   if(!o)return;vibeSelection=o.vibeSelection&&typeof o.vibeSelection==="object"&&!Array.isArray(o.vibeSelection)?o.vibeSelection:{};vibeStrength=o.vibeStrength&&typeof o.vibeStrength==="object"&&!Array.isArray(o.vibeStrength)?o.vibeStrength:{};$("gcsep").checked=o.sep!==false;$("gmanual").checked=!!o.manual;setChars(o.chars||[]);GF.forEach(function(id){if(o[id]!=null)$(id).value=o[id]});$("gauto").checked=o.auto!==false;$("gdlauto").checked=!!o.dl;if(o.gm)setModel(o.gm);gms=o.gms||[];$("gmg").checked=!!o.gmg;updGmg()})}
 GF.concat(["gauto","gdlauto","gmg"]).forEach(function(id){$(id).addEventListener("input",saveGenCfg);$(id).addEventListener("change",saveGenCfg)});
-$("gs").addEventListener("input",function(){renderGv();syncGsp()});
+$("gs").addEventListener("input",function(){renderGv();syncGsp();syncGt()});
+/* 2026-12-31 小克：手动改/粘贴画师串后，「保存到」跟着走——对上哪张卡就选哪张，对不上就回到「自动」，免得还存进先前选的那张 */
+function syncGt(){var id=$("gt").value;if(!id)return;var cur=items.filter(function(x){return x.id===id})[0];
+  if(cur&&norm(cur.str)===norm($("gs").value))return;$("gt").value=$("gsp").value||""}
 /* 2026-12-30 小克：画师串也像提示词模板一样，下拉直接切换收藏里的画师串 */
 function fillGsp(){var sl=$("gsp");sl.innerHTML="";var o=document.createElement("option");o.value="";o.textContent="手动输入（不从收藏里选）";sl.appendChild(o);
   items.forEach(function(x){if(!x.str)return;var e=document.createElement("option");e.value=x.id;e.textContent=x.name||x.str.slice(0,30);sl.appendChild(e)});syncGsp()}
